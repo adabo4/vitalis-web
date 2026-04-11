@@ -16,6 +16,7 @@ import LeafletPartner from './COMPONENTS/LEAFLET/LeafletPartner';
 import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { getSEOData } from './utils/seoData';
+import Footer from './COMPONENTS/FOOTER/Footer';
 
 export default function App() {
   const [showLetakPartner, setShowLetakPartner] = useState(false);
@@ -54,6 +55,7 @@ export default function App() {
           <Route path='/vytvorenie-rezervacie' element={<ReservationCreated />}></Route>
         </Routes>
       </main>
+      <Footer></Footer>
     </div >
   );
 }

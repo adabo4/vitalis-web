@@ -4,7 +4,6 @@ import ContactBonus from './COMPONENTS/ContactBonus/ContactBonus';
 import Dermocentrum from './COMPONENTS/DERMOCENTRUM/Dermocentrum';
 import { LogoSlider } from './COMPONENTS/Slider/LogoSlider';
 import Discounts from './COMPONENTS/DISCOUNTS/Discounts';
-import Footer from './COMPONENTS/FOOTER/Footer'
 import AboutUs from './COMPONENTS/ABOUT/AboutUs'
 import LoyaltyCard from './COMPONENTS/LoyaltyCard/LoyaltyCard';
 import LeafletPartner from './COMPONENTS/LEAFLET/LeafletPartner';
@@ -28,7 +27,6 @@ export default function Home({ showPoukazky }) {
             </div>
             {showPoukazky && <Coupons />}
             <Discounts />
-            <Footer></Footer>
         </>
     )
 }

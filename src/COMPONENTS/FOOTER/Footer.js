@@ -103,7 +103,7 @@ export default function Footer() {
   }
   return (
     <>
-      <footer className='footer-container' id='kontakt'>
+      <footer className='footer-container' id='kontakt' >
         <div className='footer-box'>
 
           <iframe

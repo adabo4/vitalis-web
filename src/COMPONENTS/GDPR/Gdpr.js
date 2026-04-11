@@ -1,6 +1,5 @@
 import "./Gdpr.css";
 import titleUnderline from '../img/title-underline.png'
-import Footer from '../FOOTER/Footer';
 import { Link } from 'react-router-dom';
 
 export default function Gdpr() {
@@ -190,7 +189,7 @@ export default function Gdpr() {
                     </div>
                 </div>
             </section>
-            <Footer />
+
         </>
     )
 }
