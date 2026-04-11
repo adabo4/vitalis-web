@@ -27,6 +27,8 @@
 .footer-right {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+
 }
 
 .formular {
@@ -113,10 +115,9 @@
 .footer-right h3,
 .footer-address,
 .footer-right h2 {
-    line-height: 1em;
+    line-height: .1em;
     font-family: 'Poppins', sans-serif;
     padding: 20px 0 20px;
-    text-align: center;
 }
 
 
@@ -307,7 +308,8 @@ iframe {
 
     .footer-right {
         align-items: center;
-        justify-content: center;
+        align-items: start;
+
 
     }
 
@@ -328,6 +330,13 @@ iframe {
 
         margin-right: 0em;
     }
+
+    .footer-right {
+        align-items: center;
+        justify-content: center;
+    }
+
+
 
 
 }
@@ -376,6 +385,12 @@ iframe {
 
     .form-inputs input {
         width: 30em;
+    }
+
+    .footer-right h2 {
+        line-height: 1em;
+        text-align: center;
+
     }
 
 
