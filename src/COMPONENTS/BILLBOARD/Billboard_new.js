@@ -1,8 +1,8 @@
 import React, { useEffect, useRef } from 'react'
 import './billboard_new.css'
 import { Link } from 'react-scroll'
-import lekarenImg from '../img/Lekaren5v8final.jpg'
-import backOfficeImg from '../img/back_office_comp.jpg'
+import lekarenImg from '../img/Lekaren5v8final.webp'
+import backOfficeImg from '../img/back_office_comp.webp'
 
 export default function Billboard() {
     const imgRef1 = useRef(null);

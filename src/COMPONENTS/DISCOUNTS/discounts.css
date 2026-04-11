@@ -1,39 +1,44 @@
-.discounts-container {
+.discounts-section {
+    margin: 4em auto 2em;
+}
+
+.discounts-inner {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    margin: 4em auto 2em;
-    border-top: 1px solid rgba(156, 156, 156, 0.66);
     width: 80%;
-
+    margin: 0 auto;
+    border-top: 1px solid rgba(156, 156, 156, 0.66);
 }
 
-.discounts-header h2 {
+.discounts-header {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
 
+.discounts-title {
     border-bottom: 3px solid rgb(64, 187, 192);
     padding-bottom: 0.1em;
     margin: 50px;
     text-align: center;
-    line-height: .9em;
+    line-height: 0.9em;
     font-size: 2em;
-
-
-
 }
 
-.discounts-images {
+.discounts-list {
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    margin-top: .5em;
-
-
+    margin-top: 0.5em;
+    padding: 0;
+    list-style: none;
 }
 
-.discounts-images .one-img {
+.discounts-item {
     width: 20em;
     height: 20em;
     overflow: hidden;
@@ -42,78 +47,42 @@
     margin: 1em;
 }
 
-.discounts-images img {
-    width: 20em;
-    height: 20em;
-    object-fit: cover;
-    transition: transform 0.3s ease-in
+.discounts-link {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
+.discounts-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease-in;
+}
 
-
-/* .discounts-images a:nth-child(3) img {
-    border: 2px solid rgba(77, 77, 77, 0.44);
-    box-shadow: 0 10px 20px rgba(33, 33, 33, 0.593);
-    margin-bottom: 2em;
-    animation: move infinite 7s linear;
-} */
-
-/* .discounts-images .one-img:nth-child(3) a img {
-
-    width: 90%;
-    margin: 0 auto;
-
-} */
-
-.discounts-images .one-img:nth-child(1) a img {
+.discounts-item:nth-child(1) .discounts-image {
     object-position: 50% 60%;
 }
 
-.discounts-images a img:hover {
+.discounts-link:hover .discounts-image,
+.discounts-link:focus-visible .discounts-image {
     transform: scale(1.06);
-
 }
 
-
-@keyframes move {
-    0% {
-        object-position: bottom 0 left 0;
-    }
-
-    100% {
-        object-position: bottom 0 left 100%;
-    }
-
-    0% {
-        object-position: bottom 0;
-    }
-
+.discounts-link:focus-visible {
+    outline: 3px solid rgb(64, 187, 192);
+    outline-offset: 4px;
 }
 
-
-
-/* .discounts-images img:hover {
-    transform: scale(1.05);
-    transition: ease-in-out .3s;
-} */
-
-
-
-@media screen and (max-width:500px) {
-
-    .discounts-header h2 {
+@media screen and (max-width: 500px) {
+    .discounts-title {
         font-size: 1.5em;
     }
-
 }
 
-@media screen and (max-width:350px) {
-
-    .discounts-images .one-img {
+@media screen and (max-width: 350px) {
+    .discounts-item {
         width: 15em;
         height: 15em;
     }
-
-
-
 }

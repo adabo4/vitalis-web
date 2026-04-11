@@ -70,7 +70,7 @@
 // }
 
 import "./dermocentrum.css";
-import dermo1 from "../img/back_office_comp.jpg";
+import dermo1 from "../img/back_office_comp.webp";
 import useScrollIn from "../helpers/useScrollIn";
 
 export default function Dermocentrum() {

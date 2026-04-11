@@ -1,5 +1,5 @@
 import "./aboutus.css";
-import onas from "../img/front_office_comp.jpg";
+import onas from "../img/front_office_comp.webp";
 import { HashLink } from "react-router-hash-link";
 import useScrollIn from "../helpers/useScrollIn";
 

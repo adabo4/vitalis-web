@@ -1,20 +1,57 @@
-/* .news-container {
-    margin: 0 auto;
+.news-section {
     display: flex;
-    flex-direction: column;
     justify-content: center;
-    align-items: center;
-    width: 70%;
-} */
+    width: 100%;
+}
 
-.news-container {
+.news-inner {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    width: 70%;
+    margin-bottom: 2em;
+}
+
+.news-header {
+    width: 100%;
+    display: flex;
     justify-content: center;
 }
 
-.news,
+.news-title {
+    border-bottom: 3px solid rgb(64, 187, 192);
+    padding-bottom: 0.1em;
+    margin: 50px;
+    text-align: center;
+    line-height: 0.9em;
+    font-size: 2em;
+}
+
+.news-item {
+    position: relative;
+    max-width: 650px;
+    width: 100%;
+    margin-top: 2rem;
+    background: white;
+    box-shadow: 0 5px 20px rgba(101, 101, 101, 0.35);
+    z-index: 2;
+}
+
+.news-text {
+    text-align: left;
+    padding: 15px;
+    line-height: 1.6em;
+    margin: 0;
+}
+
+.news-item:hover {
+    transform: scale(1.01);
+    transition: transform 0.3s ease-in-out;
+}
+
+/* voliteľné štýly pre ďalšie časti, ak ich neskôr znovu použiješ */
+
 .checkup {
     display: flex;
     flex-direction: column;
@@ -22,28 +59,23 @@
     justify-content: center;
     align-items: center;
     margin-bottom: 2em;
-
 }
 
-.news-header h2,
-.heading {
-
-    border-bottom: 3px solid rgb(64, 187, 192);
-    padding-bottom: 0.1em;
-    margin: 50px;
-    text-align: center;
-    line-height: .9em;
+.checkup h2 {
+    margin: 40px 15px;
     font-size: 2em;
-
-
-
+    text-align: center;
+    line-height: 1.6;
+    padding: 10px;
 }
 
-.heading {
-    border-bottom: none;
+.checkup-info {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2rem;
 }
 
-.news p,
 .checkup p {
     position: relative;
     text-align: left;
@@ -55,59 +87,27 @@
     margin-top: 2rem;
     z-index: 2;
     background: white;
-
-
 }
 
-.news p:hover,
 .checkup p:hover {
-    transition: .3 ease-in-out;
     transform: scale(1.01);
+    transition: transform 0.3s ease-in-out;
 }
-
-.checkup h2 {
-
-    margin: 40px 15px;
-    font-size: 2em;
-    text-align: center;
-    line-height: 1.6;
-    padding: 10px;
-
-}
-
-.checkup-info {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 2rem;
-}
-
 
 .checkup span {
     font-weight: 700;
-    color: rgb(186, 64, 192);
     color: rgb(46, 139, 139);
     font-size: 18px;
 }
 
-
 .skin-img {
-    /* background-image: url("../img/skincheck.jpg");
-    height: auto;
-    width: 100%;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    position: relative; */
     width: 30%;
-
 }
 
 .terezia {
     display: flex;
     align-items: center;
     justify-content: center;
-
 }
 
 .terezia img {
@@ -121,7 +121,6 @@
     margin: 4rem auto;
     display: flex;
     align-items: flex-start;
-
 }
 
 .promo img {
@@ -131,21 +130,13 @@
     cursor: pointer;
 }
 
-/* .promo img:hover {
-    transition: 1s ease-in-out;
-    transform: scale(1.05);
-
-} */
-
 .scale-up-slow {
-    transition: transform .5s ease-in-out, opacity .5s ease-in-out;
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
 }
 
 .scale-up-slow.scale-up-slow-appear {
     transform: scale(1.15);
     transition: transform 1s ease-in-out;
-
-
 }
 
 .scale-up-slow.scale-final {
@@ -153,12 +144,9 @@
     transition: transform 0.3s ease-in-out;
 }
 
-
-
 @media screen and (max-width: 1024px) {
-    .news {
+    .news-inner {
         width: 90%;
-
     }
 
     .checkup {
@@ -166,20 +154,14 @@
     }
 
     .terezia {
-
         align-items: center;
         width: 100%;
         flex: 1;
-
     }
-
-
-
 }
 
 @media screen and (max-width: 800px) {
-
-    .news p {
+    .news-item {
         width: 80%;
     }
 
@@ -192,30 +174,18 @@
     .skin-img {
         width: 80%;
     }
-
-
 }
 
-@media screen and (max-width:500px) {
-
-    .news {
-        /* min-width: 19em; */
+@media screen and (max-width: 500px) {
+    .news-inner {
         width: 13em;
-
     }
 
-    .news p {
+    .news-item {
         width: 100%;
     }
 
-
-
-    .zlavy-header h1 {
-        font-size: 1.5em;
-
-    }
-
-    .news h2 {
+    .news-title {
         font-size: 1.5em;
     }
 
@@ -225,8 +195,6 @@
 
     .terezia {
         flex-direction: column;
-
-
     }
 
     .terezia img {
@@ -236,6 +204,4 @@
     .promo {
         width: 100%;
     }
-
-
 }

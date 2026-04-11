@@ -5,7 +5,7 @@
 }
 
 .bill-background {
-    background: url("../img/Lekaren5v8final.jpg") no-repeat center center;
+    background: url("../img/Lekaren5v8final.webp") no-repeat center center;
     animation: change 66s infinite;
     background-attachment: fixed;
     background-size: cover;
@@ -95,47 +95,47 @@
 
 @keyframes change {
     0% {
-        background-image: url("../img/Lekaren5v8final.jpg");
+        background-image: url("../img/Lekaren5v8final.webp");
     }
 
     10% {
-        background-image: url('../img/back_office_comp.jpg');
+        background-image: url('../img/back_office_comp.webp');
     }
 
     20% {
-        background-image: url("../img/Lekaren5v8final.jpg");
+        background-image: url("../img/Lekaren5v8final.webp");
     }
 
     30% {
-        background-image: url('../img/back_office_comp.jpg');
+        background-image: url('../img/back_office_comp.webp');
     }
 
     40% {
-        background-image: url("../img/Lekaren5v8final.jpg");
+        background-image: url("../img/Lekaren5v8final.webp");
     }
 
     50% {
-        background-image: url('../img/back_office_comp.jpg');
+        background-image: url('../img/back_office_comp.webp');
     }
 
     60% {
-        background-image: url("../img/Lekaren5v8final.jpg");
+        background-image: url("../img/Lekaren5v8final.webp");
     }
 
     70% {
-        background-image: url('../img/back_office_comp.jpg');
+        background-image: url('../img/back_office_comp.webp');
     }
 
     80% {
-        background-image: url("../img/Lekaren5v8final.jpg");
+        background-image: url("../img/Lekaren5v8final.webp");
     }
 
     90% {
-        background-image: url('../img/back_office_comp.jpg');
+        background-image: url('../img/back_office_comp.webp');
     }
 
     100% {
-        background-image: url("../img/Lekaren5v8final.jpg");
+        background-image: url("../img/Lekaren5v8final.webp");
     }
 
 

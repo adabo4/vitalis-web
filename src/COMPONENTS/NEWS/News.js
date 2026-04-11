@@ -1,41 +1,38 @@
 import "./news.css";
-import useScrollIn from '../helpers/useScrollIn'
+import useScrollIn from "../helpers/useScrollIn";
 
 export default function News() {
-    const addToRefs = useScrollIn()
+    const addToRefs = useScrollIn();
+
     return (
-        <>
-            <div className='news-container' id='news'>
-                <div className="news">
-                    <div className="news-header">
-                        <h2>AKTUALITY</h2>
-                    </div>
+        <section
+            className="news-section"
+            id="news"
+            aria-labelledby="news-heading"
+        >
+            <div className="news-inner">
+                <header className="news-header">
+                    <h2 id="news-heading" className="news-title">
+                        AKTUALITY
+                    </h2>
+                </header>
 
-                    <p ref={addToRefs} className='new slide-in'>Dňa <b>27.04.2026</b> od 10:00 - 16:00 hod. bude v Dermocentre Vitalis prebiehať PROMO AKCIA na kozmetiku Avène, A-Derma, Ducray a Klorane,
-                        spojená s diagnostikou pleti. Samozrejmosťou budú aj zľavy na každý jeden produkt.
+                <article
+                    ref={addToRefs}
+                    className="news-item slide-in"
+                    aria-label="Aktuálna novinka o promo akcii"
+                >
+                    <p className="news-text">
+                        Dňa <time dateTime="2026-04-27">27.04.2026</time> od{" "}
+                        <time dateTime="10:00">10:00</time> do{" "}
+                        <time dateTime="16:00">16:00</time> hod. bude v Dermocentre
+                        Vitalis prebiehať promo akcia na kozmetiku <strong>Avène</strong>,{" "}
+                        <strong>A-Derma</strong>, <strong>Ducray</strong> a{" "}
+                        <strong>Klorane</strong>, spojená s diagnostikou pleti.
+                        Samozrejmosťou budú aj zľavy na každý jeden produkt.
                     </p>
-
-
-                    {/* <div className='terezia'>
-                        <p ref={addToRefs} className='slide-in'>Príďte na špeciálnu promo akciu TEREZIA COMPANY - 20.05.2025 -
-                            kde objavíte prírodné produkty pre Vaše zdravie a krásu!
-                            Získajte odborné poradenstvo a výhodné zľavy na produkty.
-                            Terezia je český výrobca prírodných doplnkov stravy zo zdraviu prospešných húb a rastlín bez konzervačných látok.
-                        </p>
-                        <img src={tereziaimg} alt="Terezia Company" />
-                    </div>
-                    {/* <div className="promo scale-up-slow" ref={addToRefs}>
-                        <img
-                            src={promo}
-                            alt="Vichy promo akcia - kozmetika so zľavami v Lekárni Vitalis"
-                            title="Vichy promo akcia - termálna kozmetika s výhodnými cenami"
-                        />
-                    </div> */}
-
-
-                </div>
-
+                </article>
             </div>
-        </>
-    )
+        </section>
+    );
 }
