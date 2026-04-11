@@ -37,21 +37,23 @@ export default function App() {
       {showBanner && <CookieBanner setShowBanner={setShowBanner} />}
       <TopNav></TopNav>
       <NavBar setShowLetakPartner={setShowLetakPartner} setShowPoukazky={setShowPoukazky} showLetakPartner={showLetakPartner} setOpenGallery={setOpenGallery}></NavBar>
-      <Routes>
-        <Route path='/' element={<Home />} ></Route>
-        <Route path='/news' element={<Home />}></Route>
-        <Route path='/onas' element={<Home />} ></Route>
-        <Route path='/letak' element={<LeafletPartner openGallery={openGallery} />}></Route>
-        <Route path='/gdpr' element={<Gdpr />} ></Route>
-        <Route path='/dermocentrum' element={<Home />} ></Route>
-        <Route path='/poukazky' element={<Home showPoukazky={showPoukazky} />} ></Route>
-        <Route path='/kontakt' element={<Home />} ></Route>
-        <Route path='/cookies' element={<CookiesAbout setShowBanner={setShowBanner} />} ></Route>
-        <Route path='/vysetrenie' element={<Reservations />}></Route>
-        <Route path='/rezervacia' element={<AppointmentForm />}></Route>
-        <Route path='/rezervacny-formular' element={<ReservationForm />}></Route>
-        <Route path='/vytvorenie-rezervacie' element={<ReservationCreated />}></Route>
-      </Routes>
+      <main id='main'>
+        <Routes>
+          <Route path='/' element={<Home />} ></Route>
+          <Route path='/news' element={<Home />}></Route>
+          <Route path='/onas' element={<Home />} ></Route>
+          <Route path='/letak' element={<LeafletPartner openGallery={openGallery} />}></Route>
+          <Route path='/gdpr' element={<Gdpr />} ></Route>
+          <Route path='/dermocentrum' element={<Home />} ></Route>
+          <Route path='/poukazky' element={<Home showPoukazky={showPoukazky} />} ></Route>
+          <Route path='/kontakt' element={<Home />} ></Route>
+          <Route path='/cookies' element={<CookiesAbout setShowBanner={setShowBanner} />} ></Route>
+          <Route path='/vysetrenie' element={<Reservations />}></Route>
+          <Route path='/rezervacia' element={<AppointmentForm />}></Route>
+          <Route path='/rezervacny-formular' element={<ReservationForm />}></Route>
+          <Route path='/vytvorenie-rezervacie' element={<ReservationCreated />}></Route>
+        </Routes>
+      </main>
     </div >
   );
 }

@@ -40,17 +40,22 @@ export default function NavBar({ setShowLetakPartner, setShowPoukazky, setOpenGa
 
   };
   return (
-    <div className='nav-container' id='navbar'>
+    <nav className='nav-container' id='navbar' aria-label="Hlavná navigácia">
       <div className='nav-left'>
-        <img src={logo} alt=""></img>
-        <h2>
-          <GiHamburgerMenu onClick={() => setShow(!show)} />
-        </h2>
+        <img src={logo} alt="Lekáreň Vitalis"></img>
+        <button type='button'
+          aria-label={show ? "Zavrieť menu" : "Otvoriť menu"}
+          aria-expanded={show}
+          aria-controls="primary-navigation"
+          onClick={() => setShow(!show)}
+        >
+          <GiHamburgerMenu className='menu-icon' aria-hidden="true" focusable="false" />
+        </button>
       </div>
-      <ul className={`${show ? "nav-list show" : "nav-list hide"}`}>
+      <ul id="primary-navigation" className={`${show ? "nav-list show" : "nav-list hide"}`}>
         <li><HashLink to="/" onClick={() => navClick("Navigation", "Home link clicked")} style={customStyle} spy={true} smooth={true} offset={50} duration={500}>Domov</HashLink></li>
         <li><HashLink to="/news#news" onClick={() => navClick("Navigation", "News link clicked")} style={customStyle} spy={true} smooth={true} offset={50} duration={500}>Aktuality</HashLink></li>
-        <li><HashLink to="/onas#onas" onClick={() => navClick("Navigation", "O nás link clicked")} style={customStyle} spy={true} smooth={true} offset={50} duration={500}>O Nás</HashLink></li>
+        <li><HashLink to="/onas#onas" onClick={() => navClick("Navigation", "O nás link clicked")} style={customStyle} spy={true} smooth={true} offset={50} duration={500}>O nás</HashLink></li>
         <li><HashLink to="/letak#letak" style={customStyle} onClick={letakClick} spy={true} smooth={true} offset={50} duration={500} scroll={(el) => el.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
           Leták</HashLink></li>
         <li><HashLink to="/dermocentrum#dermocentrum" onClick={() => navClick("Navigation", "Dermocentrum link clicked")} style={customStyle} spy={true} smooth={true} offset={50} duration={500}>Dermocentrum</HashLink></li>
@@ -58,6 +63,6 @@ export default function NavBar({ setShowLetakPartner, setShowPoukazky, setOpenGa
         <li><HashLink style={customStyle} to="/vysetrenie#appointments">Vyšetrenia v lekárni</HashLink></li>
         <li><HashLink to="/kontakt#kontakt" onClick={() => navClick("Navigation", "Kontakt link clicked")} style={customStyle} spy={true} smooth={true} offset={50} duration={500}>Kontakt</HashLink></li>
       </ul>
-    </div>
+    </nav>
   )
 }

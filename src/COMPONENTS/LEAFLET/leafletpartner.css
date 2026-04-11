@@ -25,6 +25,7 @@ body {
   align-items: center;
   border-top: 3px solid rgba(63, 185, 189, 0.618);
 
+
 }
 
 
@@ -47,7 +48,7 @@ body {
 
 @media screen and (max-width: 1024px) {
   .container-leaflet {
-    margin-top: 1em;
+    margin-top: 2em;
   }
 
 }

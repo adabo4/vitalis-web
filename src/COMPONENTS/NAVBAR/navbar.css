@@ -51,12 +51,19 @@
 
 }
 
-.nav-left h2 {
+.nav-left button {
     display: none;
     cursor: pointer;
+    border: none;
+    background-color: none;
+
 }
 
-.nav-left h2:hover {
+.menu-icon {
+    font-size: 1.7rem;
+}
+
+.nav-left button:hover {
 
     border-radius: 5px;
     transition: all .1s linear;
@@ -99,17 +106,16 @@
         border-bottom: none;
     }
 
-    .nav-left h2 {
+    .nav-left button {
         display: flex;
-        margin-left: 5em;
-        margin-right: 3em;
+        margin-right: 5rem;
         padding: .2em;
         background-color: rgb(103, 193, 196);
         border-radius: 5px;
     }
 
     .nav-container img {
-        margin-left: 3em;
+        margin-left: 2em;
     }
 
     .show {
@@ -125,16 +131,16 @@
 
 }
 
-@media screen and (max-width:760px) {
-    .nav-left h2 {
+/* @media screen and (max-width:760px) {
+    .nav-left button {
         margin-left: 3em;
     }
-}
+} */
 
 @media screen and (max-width:550px) {
-    .nav-container img {
-        /* margin-right: 4em; */
-    }
+    /* .nav-container img {
+        margin-right: 6em;
+    } */
 
 
 

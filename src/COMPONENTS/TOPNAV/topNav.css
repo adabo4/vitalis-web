@@ -37,24 +37,32 @@
     text-align: center;
 }
 
-@media screen and (max-width:785px) {
+@media screen and (max-width:993px) {
 
     .hours {
-        margin-left: 5em;
+        margin-left: 1em;
     }
 
     .contact {
-        margin-right: 5em;
+        margin-right: 2em;
     }
 }
 
 @media screen and (max-width:550px) {
     .top-nav p {
-        font-size: .8em;
+        font-size: 1em;
         margin-right: 2em;
     }
 
     .contact a {
         margin-right: .7em;
+    }
+}
+
+@media screen and (max-width: 380px) {
+
+    .top-nav p {
+        font-size: .9em;
+        margin-right: .5em;
     }
 }

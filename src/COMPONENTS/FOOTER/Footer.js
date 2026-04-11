@@ -103,7 +103,7 @@ export default function Footer() {
   }
   return (
     <>
-      <div className='footer-container' id='kontakt'>
+      <footer className='footer-container' id='kontakt'>
         <div className='footer-box'>
 
           <iframe
@@ -201,7 +201,7 @@ export default function Footer() {
             </form>
           </div>
         </div >
-      </div >
+      </footer >
 
       <div className="subfooter">
         <ul>

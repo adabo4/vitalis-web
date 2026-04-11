@@ -113,9 +113,10 @@
 .footer-right h3,
 .footer-address,
 .footer-right h2 {
-    line-height: .1em;
+    line-height: 1em;
     font-family: 'Poppins', sans-serif;
     padding: 20px 0 20px;
+    text-align: center;
 }
 
 
