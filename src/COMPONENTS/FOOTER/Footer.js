@@ -2,215 +2,399 @@ import './footer.css'
 import { AiOutlineHome } from 'react-icons/ai'
 import { BsFacebook } from 'react-icons/bs'
 import emailjs from '@emailjs/browser';
-import { useRef, useState } from 'react'
+import { useRef, useState, useId } from 'react'
 import { HashLink } from 'react-router-hash-link';
 
 
 export default function Footer() {
-  const date = new Date();
-  const year = date.getFullYear();
-  const service_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID;
-  const template_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID_CONTACT_FORM;
-  const public_ID = process.env.REACT_APP_EMAILJS_PUBLIC_ID;
-  const form = useRef();
+  const year = new Date().getFullYear();
+
+  const serviceID = process.env.REACT_APP_EMAILJS_SERVICE_ID;
+  const templateID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID_CONTACT_FORM;
+  const publicID = process.env.REACT_APP_EMAILJS_PUBLIC_ID;
+
+  const formRef = useRef(null);
+
+  const nameId = useId();
+  const emailId = useId();
+  const messageId = useId();
+  const gdprId = useId();
+  const statusId = useId();
+
   const [isChecked, setIsChecked] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [submitMessage, setSubmitMessage] = useState("");
+
   const [values, setValues] = useState({
     user_name: "",
     user_email: "",
-    message: ""
-  })
+    message: "",
+  });
+
+  const [errors, setErrors] = useState({
+    user_name: "",
+    user_email: "",
+    message: "",
+    gdpr: "",
+  });
 
   function isValidEmail(email) {
     const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return pattern.test(email);
   }
 
-  const [errors, setErrors] = useState({
-    user_name: "",
-    user_email: "",
-    message: ""
-  })
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setValues({
-      ...values,
-      [name]: value
-
-    })
+  function validateField(name, value) {
+    switch (name) {
+      case "user_name":
+        return value.trim() ? "" : "Prosím zadajte meno.";
+      case "user_email":
+        if (!value.trim()) return "Prosím zadajte email.";
+        return isValidEmail(value)
+          ? ""
+          : "Prosím zadajte email v správnom formáte.";
+      case "message":
+        return value.trim() ? "" : "Prosím zadajte text správy.";
+      default:
+        return "";
+    }
   }
 
-  const handleCheckboxChange = () => {
-    setIsChecked((prevChecked) => !prevChecked);
-  };
+  function handleChange(e) {
+    const { name, value } = e.target;
 
-  const sendEmail = (e) => {
+    setValues((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    setErrors((prev) => ({
+      ...prev,
+      [name]: validateField(name, value),
+    }));
+
+    setSubmitMessage("");
+  }
+
+  function handleBlur(e) {
+    const { name, value } = e.target;
+
+    setErrors((prev) => ({
+      ...prev,
+      [name]: validateField(name, value),
+    }));
+  }
+
+  function handleCheckboxChange() {
+    setIsChecked((prev) => !prev);
+
+    setErrors((prev) => ({
+      ...prev,
+      gdpr: "",
+    }));
+
+    setSubmitMessage("");
+  }
+
+  async function sendEmail(e) {
     e.preventDefault();
 
-    if (isChecked) {
-      let newErrors = {};
-
-      if (values.user_name === "") {
-        newErrors = {
-          ...newErrors,
-          user_name: "Prosím zadajte meno."
-        };
-      }
-      if (values.user_email === "" || !isValidEmail(values.user_email)) {
-        newErrors = {
-          ...newErrors,
-          user_email: "Prosím zadajte email v správnom formáte."
-        };
-      }
-
-      if (values.message === "") {
-        newErrors = {
-          ...newErrors,
-          message: "Prosím zadajte text správy."
-        };
-      }
-
-      if (Object.keys(newErrors).length > 0) {
-        setErrors(newErrors);
-      }
-      else {
-        setIsLoading(true);
-        emailjs.sendForm(service_ID, template_ID, form.current, public_ID)
-          .then((result) => {
-            console.log(result.text);
-            alert("Email bol odoslaný.")
-          },
-            (error) => {
-              console.log(error.text);
-              alert("Vyskytol sa problém s odoslaním mailu. Na odstránení sa pracuje.");
-            })
-          .finally(() => {
-            setIsLoading(false);
-            setValues({
-              ...values,
-              user_name: "",
-              user_email: "",
-              message: ""
-            });
-            setErrors({});
-          });
-      }
-    } else {
-      alert('Na úspešné odoslanie formulára prosím zaškrtnite Súhlas so spracovaním osobných údajov.');
+    const newErrors = {
+      user_name: validateField("user_name", values.user_name),
+      user_email: validateField("user_email", values.user_email),
+      message: validateField("message", values.message),
+      gdpr: isChecked
+        ? ""
+        : "Na odoslanie formulára je potrebný súhlas so spracovaním osobných údajov.",
     };
 
+    setErrors(newErrors);
+
+    const hasErrors = Object.values(newErrors).some(Boolean);
+    if (hasErrors) {
+      setSubmitMessage("Formulár obsahuje chyby. Skontrolujte prosím vyznačené polia.");
+      const firstErrorField = Object.keys(newErrors).find(
+        (key) => newErrors[key]
+      );
+
+      const fieldMap = {
+        user_name: nameId,
+        user_email: emailId,
+        message: messageId,
+        gdpr: gdprId,
+      };
+
+      const el = document.getElementById(fieldMap[firstErrorField]);
+      el?.focus();
+
+      return;
+    }
+
+    try {
+      setIsLoading(true);
+      setSubmitMessage("");
+
+      await emailjs.sendForm(serviceID, templateID, formRef.current, publicID);
+
+      setSubmitMessage("Email bol úspešne odoslaný.");
+      setValues({
+        user_name: "",
+        user_email: "",
+        message: "",
+      });
+      setIsChecked(false);
+      setErrors({
+        user_name: "",
+        user_email: "",
+        message: "",
+        gdpr: "",
+      });
+    } catch (error) {
+      console.error(error);
+      setSubmitMessage(
+        "Vyskytol sa problém s odoslaním správy. Skúste to prosím znova neskôr."
+      );
+    } finally {
+      setIsLoading(false);
+    }
   }
   return (
     <>
-      <footer className='footer-container' id='kontakt' >
-        <div className='footer-box'>
+      <footer className='footer-container' id='kontakt' aria-labelledby="footer-heading" >
+        <div className='footer-inner'>
+          <div className="footer-map-section" aria-labelledby="map-heading">
+            <h2 id="map-heading" className="sr-only">
+              Kde nás nájdete
+            </h2>
 
-          <iframe
-            id='map'
-            className='map'
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2650.1969577576647!2d17.584933215067394!3d48.37595264250809!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476ca080f47889eb%3A0x79afb8eac30f9300!2sTrhov%C3%A1%207435%2F4%2C%20917%2001%20Trnava!5e0!3m2!1ssk!2ssk!4v1679416855562!5m2!1ssk!2ssk"
-            width="450"
-            height="400"
-            style={{ border: "0" }}
-            allowfullscreen=""
-            loading="lazy"
-            title='Vitalis Mapa'
+            <section className="footer-contact" aria-labelledby="contact-info-heading">
+              <h2 id="footer-heading" className="footer-title">
+                Kontakt a informácie
+              </h2>
 
-          >
-          </iframe>
+              <h3 id="contact-info-heading" className="sr-only">
+                Kontakt
+              </h3>
 
-          <div className='footer-right'>
-            <h2 className='footer-address'><AiOutlineHome /> Trhová 7435/4, 917 01 Trnava  </h2>
-            <h3>Otvorené: Pondelok - Piatok: 8:00 - 17:00 </h3>
-            <p> Telefón: <a href='tel:033/ 593 60 43'>033/ 593 60 43</a> </p>
-            <p> Dermocentrum: <a href='tel:033/ 544 55 46'>033/ 544 55 46</a> </p>
-            <p>Email : <a href='mailto:lekarenvitalis@gmail.com'>lekarenvitalis@gmail.com</a> </p>
-            <div className='linkfb'>
-              <a href='https://www.facebook.com/profile.php?id=100057504068840' target='blank' ><BsFacebook /></a>
-            </div>
+              <address className="footer-address-block">
+                <p className="footer-address-line">
+                  <AiOutlineHome aria-hidden="true" focusable="false" />
+                  <span>Trhová 7435/4, 917 01 Trnava</span>
+                </p>
 
-            <h2 className='footer-headline'>Kontaktujte nás</h2>
+                <p>
+                  <strong>Otvorené:</strong>{" "}
+                  <time dateTime="Mo-Fr 08:00-17:00">
+                    Pondelok – Piatok: 8:00 – 17:00
+                  </time>
+                </p>
 
-            <form className='formular' ref={form} onSubmit={sendEmail}>
-              <div className='form-inputs'>
-                <div className="input-wrapper">
-                  <input type="text" className={errors.user_name ? "error-border" : ""} placeholder='Meno' name='user_name' value={values.user_name} onChange={handleChange} onBlur={
-                    () => {
-                      if (values.user_name === "") {
-                        setErrors({
-                          ...errors,
-                          user_name: "Prosím zadajte meno."
-                        })
-                      } else {
-                        setErrors({
-                          ...errors,
-                          user_name: ""
-                        })
-                      }
-                    }
-                  }>
-                  </input>
-                  <label className='error-label'>{errors.user_name}</label>
-                </div>
-                <div className="input-wrapper">
-                  <label className='error-label'>{errors.user_email}</label>
-                  <input type="text" className={errors.user_email ? "error-border" : ""} placeholder='Email' name='user_email' value={values.user_email} onChange={handleChange} onBlur={
-                    () => {
-                      if (values.user_email === "" || !isValidEmail(values.user_email)) {
-                        setErrors({
-                          ...errors,
-                          user_email: "Prosím zadajte email v správnom formáte."
+                <p>
+                  <strong>Telefón:</strong>{" "}
+                  <a href="tel:+421335936043">033/593 60 43</a>
+                </p>
 
-                        })
-                      } else {
-                        setErrors({
-                          ...errors,
-                          user_email: ""
-                        })
-                      }
-                    }
-                  }>
-                  </input>
-                </div>
-              </div>
-              <div className="textarea-wrapper">
-                <textarea className={errors.message ? "form-textarea error-border" : "form-textarea"} rows="8" placeholder='' name='message' value={values.message} onChange={handleChange} onBlur={
-                  () => {
-                    if (values.message === "") {
-                      setErrors({
-                        ...errors,
-                        message: "Prosím zadajte text správy."
-                      })
-                    } else {
-                      setErrors({
-                        ...errors,
-                        message: ""
-                      })
-                    }
-                  }
-                }></textarea>
-                {errors.message && <label className='error-label-text'>{errors.message}</label>}
-              </div>
+                <p>
+                  <strong>Dermocentrum:</strong>{" "}
+                  <a href="tel:+421335445546">033/544 55 46</a>
+                </p>
 
-              <div className="form-checbox">
-                <input type="checkbox" id='check-gdpr' checked={isChecked} onChange={handleCheckboxChange} />
-                <label htmlFor="check-gdpr">Vložením správy súhlasíte s <HashLink to="/gdpr#gdpr" spy={true} smooth={true} offset={50} duration={500} scroll={(el) => el.scrollIntoView({ behavior: 'smooth', block: 'start' })}> Podmienkami ochrany osobných údajov.</HashLink></label>
-              </div>
-              <button>{isLoading ? "Odosiela sa" : "Odoslať"}</button>
-            </form>
+                <p>
+                  <strong>Email:</strong>{" "}
+                  <a href="mailto:lekarenvitalis@gmail.com">
+                    lekarenvitalis@gmail.com
+                  </a>
+                </p>
+              </address>
+
+              <p className="footer-social">
+                <a
+                  href="https://www.facebook.com/profile.php?id=100057504068840"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label="Otvoriť Facebook profil Lekárne Vitalis"
+                >
+                  <BsFacebook aria-hidden="true" focusable="false" />
+                  <span className="sr-only">Facebook</span>
+                </a>
+              </p>
+            </section>
+
+            <iframe
+              id='map'
+              className='footer-map'
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2650.1969577576647!2d17.584933215067394!3d48.37595264250809!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476ca080f47889eb%3A0x79afb8eac30f9300!2sTrhov%C3%A1%207435%2F4%2C%20917%2001%20Trnava!5e0!3m2!1ssk!2ssk!4v1679416855562!5m2!1ssk!2ssk"
+              width="450"
+              height="400"
+              style={{ border: "0" }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Mapa s polohou Lekárne Vitalis v Trnave"
+
+            >
+            </iframe>
+
+
           </div>
+          <div className="footer-content">
+
+            <section className="footer-form-section" aria-labelledby="contact-form-heading">
+              <h2 id="contact-form-heading" className="footer-title">
+                Kontaktujte nás
+              </h2>
+
+              <form
+                ref={formRef}
+                className="footer-form"
+                onSubmit={sendEmail}
+                noValidate
+              >
+                <div className="form-row">
+                  <div className="field">
+                    <label htmlFor={nameId}>Meno</label>
+                    <input
+                      id={nameId}
+                      type="text"
+                      name="user_name"
+                      value={values.user_name}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      autoComplete="name"
+                      className={errors.user_name ? "input error-border" : "input"}
+                      aria-invalid={Boolean(errors.user_name)}
+                      aria-describedby={errors.user_name ? `${nameId}-error` : undefined}
+                    />
+                    {errors.user_name && (
+                      <p id={`${nameId}-error`} className="error-text" role="alert">
+                        {errors.user_name}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="field">
+                    <label htmlFor={emailId}>Email</label>
+                    <input
+                      id={emailId}
+                      type="email"
+                      name="user_email"
+                      value={values.user_email}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      autoComplete="email"
+                      inputMode="email"
+                      className={errors.user_email ? "input error-border" : "input"}
+                      aria-invalid={Boolean(errors.user_email)}
+                      aria-describedby={errors.user_email ? `${emailId}-error` : undefined}
+                    />
+                    {errors.user_email && (
+                      <p id={`${emailId}-error`} className="error-text" role="alert">
+                        {errors.user_email}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="field">
+                  <label htmlFor={messageId}>Správa</label>
+                  <textarea
+                    id={messageId}
+                    name="message"
+                    rows="8"
+                    value={values.message}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    className={errors.message ? "textarea error-border" : "textarea"}
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? `${messageId}-error` : undefined}
+                  />
+                  {errors.message && (
+                    <p id={`${messageId}-error`} className="error-text" role="alert">
+                      {errors.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="checkbox-row">
+                  <input
+                    type="checkbox"
+                    id={gdprId}
+                    checked={isChecked}
+                    onChange={handleCheckboxChange}
+                    aria-describedby={errors.gdpr ? `${gdprId}-error` : undefined}
+                  />
+                  <label htmlFor={gdprId}>
+                    Vložením správy súhlasíte s{" "}
+                    <HashLink
+                      to="/gdpr#gdpr"
+                      smooth
+                      scroll={(el) =>
+                        el.scrollIntoView({ behavior: "smooth", block: "start" })
+                      }
+                    >
+                      podmienkami ochrany osobných údajov
+                    </HashLink>
+                    .
+                  </label>
+                </div>
+
+                {errors.gdpr && (
+                  <p id={`${gdprId}-error`} className="error-text" aria-live="polite">
+                    {errors.gdpr}
+                  </p>
+                )}
+
+                <div className="form-actions">
+                  <button type="submit" disabled={isLoading} aria-busy={isLoading}>
+                    {isLoading ? "Odosiela sa..." : "Odoslať"}
+                  </button>
+                </div>
+
+                <p
+                  id={statusId}
+                  className="form-status"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  {submitMessage}
+                </p>
+              </form>
+            </section>
+          </div>
+
         </div >
       </footer >
 
       <div className="subfooter">
-        <ul>
-          <li><HashLink to="/gdpr#gdpr" spy={true} smooth={true} offset={50} duration={500} scroll={(el) => el.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Ochrana súkromia</HashLink><span>|</span></li>
-          <li><HashLink to="/cookies#cookies" spy={true} smooth={true} offset={50} duration={500} scroll={(el) => el.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Cookies</HashLink><span>|</span></li>
-          <li className='right'>Lekáreň Vitalis {year}</li>
-        </ul>
+        <nav aria-label="Právne odkazy">
+          <ul className="subfooter-list">
+            <li>
+              <HashLink
+                to="/gdpr#gdpr"
+                smooth
+                scroll={(el) =>
+                  el.scrollIntoView({ behavior: "smooth", block: "start" })
+                }
+              >
+                Ochrana súkromia
+              </HashLink>
+            </li>
+            <li>
+              <HashLink
+                to="/cookies#cookies"
+                smooth
+                scroll={(el) =>
+                  el.scrollIntoView({ behavior: "smooth", block: "start" })
+                }
+              >
+                Cookies
+              </HashLink>
+            </li>
+            <li className="subfooter-copy">
+              <small>© Lekáreň Vitalis {year}</small>
+            </li>
+          </ul>
+        </nav>
       </div>
-
     </>
   )
 }
