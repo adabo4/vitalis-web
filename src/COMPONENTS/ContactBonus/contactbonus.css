@@ -46,7 +46,7 @@
 
 }
 
-.info-box h2 {
+.info-box .bonus-icon {
     font-size: 3em;
     margin: 0;
 }
@@ -78,7 +78,7 @@
     line-height: 1.4em;
 }
 
-.special-p h2 {
+.special-p .bonus-icon {
     font-size: 3em;
     margin: 0;
 }

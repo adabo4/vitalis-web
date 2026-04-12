@@ -8,6 +8,8 @@ import './leaflet.scss';
 import { useEffect } from "react";
 import { useRef } from "react";
 
+
+
 // import plugins if you need
 import lgThumbnail from "lightgallery/plugins/thumbnail";
 import lgZoom from "lightgallery/plugins/zoom";
@@ -33,20 +35,29 @@ export default function LeafletPartner({ openGallery }) {
     }
   }, [openGallery]);
   return (
-    <div className="container-leaflet" id="letak">
-      <LightGallery
-        onInit={(ref) => galleryRef.current = ref.instance}
-        speed={500}
-        plugins={[lgThumbnail, lgZoom, lgShare, lgVideo, lgAutoplay]}>
-        {
-          IMAGES && IMAGES.map((item, id) =>
-            <button key={id} data-lg-size="1240-1750" className="gallery-item" data-src={item.image}>
-              <img className="img-responsive" src={item.image} alt={`Strana ${id + 1}`} style={customStyle} /></button>
-          )
-        }
-      </LightGallery>
-    </div>
+    <section
+      aria-labelledby="leaflet-heading">
+      <h2 id="leaflet-heading" className="sr-only">
+        Partnerský leták
+      </h2>
+      <div className="container-leaflet" id="letak">
+        <LightGallery
+          onInit={(ref) => galleryRef.current = ref.instance}
+          speed={500}
+          plugins={[lgThumbnail, lgZoom, lgShare, lgVideo, lgAutoplay]}>
+          {
+            IMAGES && IMAGES.map((item, id) =>
+              <a key={id} data-lg-size="1240-1750" className="gallery-item" href={item.image} aria-label={`Otvoriť stranu letáku ${id + 1}`}>
+                <img className="img-responsive" src={item.image} alt={`Strana ${id + 1}`} style={customStyle} /></a>
+            )
+          }
+        </LightGallery>
+      </div>
+    </section>
   )
 }
+
+
+
 
 

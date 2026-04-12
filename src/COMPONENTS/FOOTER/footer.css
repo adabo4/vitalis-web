@@ -150,7 +150,7 @@
     color: rgb(0, 0, 0);
 }
 
-.input,
+.form-row .input,
 .textarea {
     width: 100%;
     border: none;
@@ -167,11 +167,11 @@
     width: 80%;
 }
 
-.input {
+.form-row .input {
     width: 250px;
 }
 
-.input:focus,
+.form-row .input:focus,
 .textarea:focus {
     outline: 2px solid white;
     outline-offset: 2px;
@@ -317,7 +317,7 @@
         width: 400px;
     }
 
-    .input {
+    .form-row .input {
         width: 400px;
     }
 
@@ -391,11 +391,9 @@
         font-size: 1.4rem;
     }
 
-    .input,
+    .form-row .input,
     .textarea {
         max-width: 250px;
-
-
     }
 
     .checkbox-row {
