@@ -12,12 +12,22 @@ import { collection, addDoc } from 'firebase/firestore';
 export default function ReservationForm() {
     const location = useLocation();
     const navigate = useNavigate();
-    const { appointmentDate, appointmentTime, formattedDate, about, price, bgImg, appointmentPathway } = location.state || {};
+
+    const {
+        appointmentDate,
+        appointmentTime,
+        formattedDate,
+        about,
+        price,
+        bgImg,
+        appointmentPathway
+    } = location.state || {};
+
     const [submitted, setSubmitted] = useState(false);
     const [isChecked, setIsChecked] = useState(false);
-    const errormsg = "Toto pole je povinné."
     const [send, setSend] = useState("Odoslať");
     const [click, setClick] = useState(null)
+    const errormsg = "Toto pole je povinné."
 
     const [closeModal, setCloseModal] = useState(false)
 
@@ -102,9 +112,12 @@ export default function ReservationForm() {
     };
 
     const handleBlur = (field, value) => {
-
-        let error = value === "" ? errormsg : (field === "email" && !isValidEmail(value)) ? "Prosím, zadajte platnú emailovú adresu." : ""
-
+        let error =
+            value === ""
+                ? errormsg
+                : (field === "email" && !isValidEmail(value))
+                    ? "Prosím, zadajte platnú emailovú adresu."
+                    : "";
 
         setErrors({ ...errors, [field]: error })
         setClick(null)
@@ -157,11 +170,11 @@ export default function ReservationForm() {
 
         if (formData.email === "") {
             newErrors.email = errormsg;
+        } else if (!isValidEmail(formData.email)) {
+            newErrors.email = 'Prosím, zadajte platnú emailovú adresu.';
         }
 
         setErrors(newErrors);
-
-
         return Object.keys(newErrors).length === 0;
     };
 
@@ -253,29 +266,29 @@ export default function ReservationForm() {
 
     }
 
-
-
-
-
     return (
-        <section className='reservation-form'>
+        <main className='reservation-form'>
+            {closeModal &&
+                <Modal
+                    setCloseModal={setCloseModal}
+                    title={modalContent.title}
+                    content={modalContent.content}
+                    onConfirm={modalContent.onConfirm}></Modal>}
 
-            {closeModal && <Modal setCloseModal={setCloseModal}
-                title={modalContent.title}
-                content={modalContent.content}
-                onConfirm={modalContent.onConfirm}></Modal>}
-
-            <div className='recap-cont'>
-                <Recap price={price} about={about} formattedDate={formattedDate} appointmentTime={appointmentTime}></Recap>
-
-            </div>
+            <section className='recap-cont' aria-label="Súhrn rezervácie">
+                <Recap
+                    price={price}
+                    about={about}
+                    formattedDate={formattedDate}
+                    appointmentTime={appointmentTime}></Recap>
+            </section>
 
 
-            <div className='res-form-container'>
-                <form className='res-form' onSubmit={handleSubmit}>
-                    <h2>Rezervačný formulár</h2>
+            <section className='res-form-container' aria-labelledby="reservation-form-heading">
+                <form className='res-form' onSubmit={handleSubmit} noValidate>
+                    <h1 id="reservation-form-heading" className='res-form-heading'>Rezervačný formulár</h1>
                     <div className={click === 'first_name' || formData.first_name ? "form-change-group anim-effect filled focus" : "form-change-group anim-effect"}>
-                        <label className='form-change-label' htmlFor='first_name'>Meno:*</label>
+                        <label className='form-change-label' htmlFor='first_name'>Meno:<span aria-hidden="true">*</span></label>
                         <input
                             className='form-change'
                             type="text"
@@ -285,13 +298,20 @@ export default function ReservationForm() {
                             onChange={handleInputChange}
                             onBlur={() => handleBlur("first_name", formData.first_name)}
                             onFocus={() => handleFocus("first_name")}
+                            aria-required="true"
+                            aria-invalid={Boolean(errors.first_name)}
+                            aria-describedby={errors.first_name ? 'first_name-error' : undefined}
 
                         />
-                        <label className='error-msg'>{errors.first_name}</label>
+                        {errors.first_name && (
+                            <p id="first_name-error" className="error-msg" role="alert">
+                                {errors.first_name}
+                            </p>
+                        )}
                     </div>
 
                     <div className={click === 'last_name' || formData.last_name ? "form-change-group anim-effect filled focus" : "form-change-group anim-effect"}>
-                        <label className='form-change-label' htmlFor='last_name'>Priezvisko:*</label>
+                        <label className='form-change-label' htmlFor='last_name'>Priezvisko:<span aria-hidden="true">*</span></label>
                         <input
                             className='form-change'
                             type="text"
@@ -301,12 +321,19 @@ export default function ReservationForm() {
                             onChange={handleInputChange}
                             onBlur={() => handleBlur("last_name", formData.last_name)}
                             onFocus={() => handleFocus("last_name")}
+                            aria-required="true"
+                            aria-invalid={Boolean(errors.last_name)}
+                            aria-describedby={errors.last_name ? 'last_name-error' : undefined}
 
                         />
-                        <label className='error-msg'>{errors.last_name}</label>
+                        {errors.last_name && (
+                            <p id="last_name-error" className="error-msg" role="alert">
+                                {errors.last_name}
+                            </p>
+                        )}
                     </div>
                     <div className={click === 'email' || formData.email ? "form-change-group anim-effect filled focus" : "form-change-group anim-effect"}>
-                        <label className='form-change-label' htmlFor='email'>Váš email:*</label>
+                        <label className='form-change-label' htmlFor='email'>Váš email:<span aria-hidden="true">*</span></label>
                         <input
                             className='form-change'
                             type="email"
@@ -319,38 +346,44 @@ export default function ReservationForm() {
                             onInput={(e) => e.target.setCustomValidity("")}
                             onInvalid={(e) => e.target.setCustomValidity("Prosím, zadajte platnú emailovú adresu.")}
                             onFocus={() => handleFocus("email")}
+                            autoComplete="email"
+                            inputMode="email"
+                            aria-required="true"
+                            aria-invalid={Boolean(errors.email)}
+                            aria-describedby={errors.email ? 'email-error' : undefined}
                         />
-                        <label className='error-msg'>{errors.email}</label>
+                        {errors.email && (
+                            <p id="email-error" className="error-msg" role="alert">
+                                {errors.email}
+                            </p>
+                        )}
                     </div>
 
-                    <div className='res-form-checkbox'>
+                    <fieldset className='res-form-checkbox'>
+                        <legend className="sr-only">Súhlas so spracovaním osobných údajov</legend>
                         <input type="checkbox" id='res-form-check-gdpr' checked={isChecked} onChange={handleCheckboxChange} />
-                        <label htmlFor="res-form-check-gdpr">Vložením správy súhlasíte s <HashLink to="/gdpr#gdpr" spy={true} smooth={true} offset={50} duration={500} scroll={(el) => el.scrollIntoView({ behavior: 'smooth', block: 'start' })}> Podmienkami ochrany osobných údajov.</HashLink></label>
-                    </div>
+                        <label htmlFor="res-form-check-gdpr">Súhlasím s <HashLink to="/gdpr#gdpr" spy={true} smooth={true} offset={50} duration={500} scroll={(el) => el.scrollIntoView({ behavior: 'smooth', block: 'start' })}> Podmienkami ochrany osobných údajov.</HashLink></label>
+                    </fieldset>
                     <button type="submit" className='send-res'>{send}</button>
-
                 </form>
-            </div >
+            </section >
 
-
-
-            <div className='buttons'>
+            <div className='buttons' aria-label="Navigácia formulára">
                 <div>
-                    <button className='btn-prev' onClick={handlePrevStep}>
+                    <button type='button' className='btn-prev' onClick={handlePrevStep}>
                         Späť
                     </button>
                 </div>
             </div>
 
-            <div className='bgImg' style={{
-                backgroundImage: `url(${bgImg})`,
-
-            }}>
+            <div
+                className='bgImg'
+                aria-hidden="true"
+                style={{
+                    backgroundImage: `url(${bgImg})`
+                }}>
             </div>
-
-
-
-        </section>
+        </main>
 
     )
 }

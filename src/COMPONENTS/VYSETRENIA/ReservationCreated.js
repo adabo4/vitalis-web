@@ -19,11 +19,20 @@ export default function ReservationCreated() {
     }, [navigate, resFormPathway])
     return (
         <>
+            <main className="reservation-created" aria-labelledby="reservation-created-heading">
+                <section className="recap-cont" aria-labelledby="reservation-created-heading">
+                    <h1 id="reservation-created-heading" className="sr-only">
+                        Rezervácia bola vytvorená
+                    </h1>
 
-            <div className='recap-cont'>
-                <Recap price={price} about={about} formattedDate={formattedDate} appointmentTime={appointmentTime}></Recap>
-
-            </div>
+                    <Recap
+                        price={price}
+                        about={about}
+                        formattedDate={formattedDate}
+                        appointmentTime={appointmentTime}
+                    />
+                </section>
+            </main>
         </>
     )
 }

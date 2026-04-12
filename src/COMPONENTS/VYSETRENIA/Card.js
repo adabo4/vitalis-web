@@ -5,24 +5,36 @@ import { MdAccessTimeFilled } from "react-icons/md";
 
 export default function Card({ heading, about, timeStamp, price, text, bgImg, pathway }) {
     return (
-        <div className="card-container">
-            <div className="card-header">
+        <article className="card-container">
+            <header className="card-header">
                 <h2 className={price ? 'card-heading' : ""}>{heading}</h2>
-                <h3>{about}</h3>
+                <p className="card-subheading">{about}</p>
                 <div className="info">
                     <div>
-                        <MdAccessTimeFilled className='icon' /> <p className='time'>{timeStamp}</p>
+                        <MdAccessTimeFilled
+                            className='icon'
+                            aria-hidden="true"
+                            focusable="false" />
+                        <p className='time'><span className="sr-only">Dĺžka vyšetrenia: </span>{timeStamp}</p>
                     </div>
-                    <p className='price'>
-                        <span className={price ? "highlight highlight-alt" : ""}>{price ? `Cena: ${price}` : ""}
-                        </span>
-                    </p>
+                    {price && (
+                        <p className="price">
+                            <span className="highlight highlight-alt">Cena: {price}</span>
+                        </p>
+                    )}
                 </div>
-            </div>
+            </header>
             <div className="card-footer">
                 <p className='text'>{text}</p>
-                <Link to="/rezervacia" className='send-res' state={{ about, price, bgImg, pathway }}>Objednať</Link>
+                <Link
+                    to="/rezervacia"
+                    className='send-res'
+                    state={{ about, price, bgImg, pathway }}
+                    aria-label={`Objednať službu ${about}`}
+                >
+                    Objednať
+                </Link>
             </div>
-        </div>
+        </article>
     );
 }

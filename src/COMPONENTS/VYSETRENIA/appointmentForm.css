@@ -7,7 +7,7 @@
 }
 
 
-.appointment-container section {
+.appointment-section {
     display: flex;
     background-color: #E9E9E9;
     align-items: center;
@@ -68,8 +68,6 @@
     flex-direction: column;
 
 }
-
-
 
 
 .calendar {
@@ -227,7 +225,7 @@
 
 @media screen and (max-width: 825px) {
 
-    .appointment-container section {
+    .appointment-section {
         flex-direction: column;
         width: 80%;
         padding: 1rem 0;

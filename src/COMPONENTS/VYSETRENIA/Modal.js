@@ -2,15 +2,35 @@ import React from 'react'
 import "./modal.css"
 
 export default function Modal({ setCloseModal, title, content, onConfirm }) {
+    const handleClose = () => {
+        onConfirm();
+        setCloseModal(false);
+    };
     return (
         <>
+            <div
+                className="overlay"
+                onClick={() => setCloseModal(false)}
+                aria-hidden="true"
+            />
 
-            <div className="modal-card">
-                <button onClick={() => { onConfirm(); setCloseModal(false) }} class="close-modal">&times;</button>
-                <h2>{title}</h2>
-                <p>{content}</p>
+            <div className="modal-card"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="modal-title"
+                aria-describedby="modal-description"
+            >
+                <button type='button'
+                    onClick={handleClose}
+                    class="close-modal"
+                    aria-label="Zavrieť okno"
+                >
+                    &times;
+                </button>
+                <h2 id="modal-title">{title}</h2>
+                <p id="modal-description">{content}</p>
             </div>
-            <div class="overlay hidden"></div>
+
 
         </>
     )

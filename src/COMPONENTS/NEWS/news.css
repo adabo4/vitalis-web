@@ -178,7 +178,7 @@
 
 @media screen and (max-width: 500px) {
     .news-inner {
-        width: 13em;
+        width: 80%;
     }
 
     .news-item {

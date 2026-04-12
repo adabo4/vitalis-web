@@ -23,15 +23,20 @@
     position: relative;
 }
 
-.reservation-form h2 {
+.res-form-heading {
     text-align: center;
 }
 
 
 
 .recap-cont {
-    width: 290px;
+    max-width: 290px;
+    width: 100%;
     margin: 2rem auto;
+}
+
+#recap-heading {
+    text-align: center;
 }
 
 .reservation-form .recap-cont {

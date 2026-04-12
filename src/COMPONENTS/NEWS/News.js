@@ -23,7 +23,7 @@ export default function News() {
                     aria-label="Aktuálna novinka o promo akcii"
                 >
                     <p className="news-text">
-                        Dňa <time dateTime="2026-04-27">27.04.2026</time> od{" "}
+                        Dňa <time dateTime="2026-04-27"><strong>27.04.2026</strong></time> od{" "}
                         <time dateTime="10:00">10:00</time> do{" "}
                         <time dateTime="16:00">16:00</time> hod. bude v Dermocentre
                         Vitalis prebiehať promo akcia na kozmetiku <strong>Avène</strong>,{" "}

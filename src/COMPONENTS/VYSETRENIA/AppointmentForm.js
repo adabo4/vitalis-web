@@ -72,7 +72,7 @@ const AppointmentForm = () => {
         try {
             const q = query(
                 collection(db, 'reservations'),
-                where('date2', '==', selectedDate) // Ensure this matches your Firestore date format
+                where('date2', '==', selectedDate) // Ensure this matches Firestore date format
             );
             const querySnapshot = await getDocs(q);
             const bookedTimes = querySnapshot.docs.map((doc) => doc.data().appointmentTime);
@@ -128,11 +128,22 @@ const AppointmentForm = () => {
 
     return (
         <>
-            <div className="appointment-container">
+            <main className="appointment-container">
                 {step === 1 && (
-                    <section>
+                    <section className='appointment-section' aria-labelledby="appointment-heading">
                         <div className="reserv-container">
-                            <div className='reserve-date'>
+                            <section className='reserve-date' aria-labelledby="date-heading">
+                                <h1 id="appointment-heading" className="sr-only">
+                                    Výber termínu vyšetrenia
+                                </h1>
+
+                                <h2 id="date-heading" className="sr-only">
+                                    Výber dátumu
+                                </h2>
+
+                                <label htmlFor="appointment-date" className="sr-only">
+                                    Zvoľte deň vyšetrenia
+                                </label>
                                 <Flatpickr
                                     className='calendar'
                                     value={appointmentDate}
@@ -143,18 +154,27 @@ const AppointmentForm = () => {
 
                                             return (date.getDay() === 0 || date.getDay() === 6);
 
-                                        }, "2025-12-24", "2025-12-25", "2025-12-26", "2025-09-15", "2025-10-09", "2025-10-10"], locale: Slovak, altInput: true, altFormat: "j. F Y", dateFormat: 'd.m.Y', minDate: 'today', maxDate: new Date().fp_incr(30)
+                                        }, "2026-12-24", "2026-12-25", "2026-12-26", "2026-05-01", "2026-07-05"], locale: Slovak, altInput: true, altFormat: "j. F Y", dateFormat: 'd.m.Y', minDate: 'today', maxDate: new Date().fp_incr(30)
                                     }}
+                                    aria-describedby="appointment-date-help"
                                 />
-                            </div>
+                                <p id="appointment-date-help" className="sr-only">
+                                    Vyberte dostupný pracovný deň pre rezerváciu vyšetrenia.
+                                </p>
+                            </section>
 
 
-                            {(reserveDate || oldTime) && <div className='reserve-time'>
+                            {(reserveDate || oldTime) && <section className='reserve-time' aria-labelledby="time-heading">
+                                <h2 id="time-heading" className="sr-only">
+                                    Výber času
+                                </h2>
+
                                 <div className="box">
                                     <select className='btn-time'
                                         value={appointmentTime}
                                         onChange={(e) => setAppointmentTime(e.target.value)}
                                         required
+                                        aria-describedby="appointment-time-help"
                                     >
                                         <option value="">Zvoľte čas vyšetrenia</option>
 
@@ -177,60 +197,63 @@ const AppointmentForm = () => {
 
                                         })}
                                     </select>
+                                    <p id="appointment-time-help" className="sr-only">
+                                        Vyberte si z dostupných časov pre zvolený deň.
+                                    </p>
                                 </div>
-                            </div>}
+                            </section>}
                         </div>
-                        {/* <div className='recap'>
-                            <h2>Rezervovaná služba.</h2>
-                            <h3>{about}</h3>
-                            <div className='recap-info'>
-                                <div className='i'>
-                                    <p>Cena:</p><p>{price ? price : "Zdarma"}</p>
-                                </div>
-                                <div>
-                                    <p>Dĺžka trvania:</p>
-                                    <p>max. 30 minút</p>
-                                </div>
-                            </div>
-
-                            <div className='recap-msg'>
-                                <IoInformationCircleSharp />
-                                <p className='message'>Za vyšetrenie zaplatíte v lekárni.</p>
-                            </div>
-                        </div> */}
-
-                        <Recap price={price} about={about}></Recap>
 
 
+                        <aside className="recap-cont" aria-label="Súhrn vybranej služby">
+                            <Recap price={price} about={about} />
+                        </aside>
                     </section>
                 )}
+            </main>
 
-            </div>
-
-            <div className='buttons'>
+            <nav className='buttons' aria-label="Navigácia formulára">
                 <div>
-                    <button className='btn-prev' onClick={handlePrevStep}>
+                    <button type='button' className='btn-prev' onClick={handlePrevStep}>
                         Späť
                     </button>
-                    <button className='btn-next tooltip-container' onClick={handleNextStep} disabled={!appointmentDate || !appointmentTime || !about}>
+
+                    <button
+                        type='button'
+                        className='btn-next tooltip-container'
+                        onClick={handleNextStep}
+                        disabled={!appointmentDate || !appointmentTime || !about}
+                        aria-describedby={
+                            !appointmentDate || !appointmentTime || !about
+                                ? 'appointment-tooltip'
+                                : undefined
+                        }
+                    >
                         Ďalej
+
                         {(!appointmentDate || !appointmentTime || !about) &&
-                            <div className="tooltip">
-                                {!appointmentDate && <p><IoInformationCircleSharp />Vyberte dátum</p>}
-                                {!appointmentTime && <p><IoInformationCircleSharp />Vyberte čas</p>}
-                                {!about && <p><IoInformationCircleSharp />Zvoľte krok Spät a vyberte druh vyšetrenia.</p>}
+                            <div
+                                id="appointment-tooltip"
+                                role='status'
+                                aria-live="polite"
+                                className="tooltip">
+                                {!appointmentDate && <p><IoInformationCircleSharp aria-hidden="true" focusable="false" />Vyberte dátum</p>}
+                                {!appointmentTime && <p><IoInformationCircleSharp aria-hidden="true" focusable="false" />Vyberte čas</p>}
+                                {!about && <p><IoInformationCircleSharp aria-hidden="true" focusable="false" />Zvoľte krok Spät a vyberte druh vyšetrenia.</p>}
                             </div>
                         }
                     </button>
 
 
                 </div>
-            </div>
+            </nav>
 
-            <div className='bgImg' style={{
-                backgroundImage: `url(${bgImg})`,
-
-            }}>
+            <div
+                className='bgImg'
+                aria-hidden="true"
+                style={{
+                    backgroundImage: `url(${bgImg})`
+                }}>
             </div>
         </>
     );
