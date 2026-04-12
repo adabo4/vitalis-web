@@ -10,7 +10,7 @@
 
 .top-nav a {
     text-decoration: none;
-    color: rgb(255, 255, 255)
+    color: rgb(255, 255, 255);
 }
 
 .hours {
@@ -21,7 +21,8 @@
     margin-right: 8em;
 }
 
-.contact a:hover {
+.contact a:hover,
+.contact a:focus-visible {
     color: rgb(56, 56, 56);
 }
 
@@ -29,8 +30,24 @@
     text-align: center;
 }
 
-@media screen and (max-width:993px) {
+.top-nav svg {
+    margin-right: 0.35em;
+    vertical-align: middle;
+}
 
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media screen and (max-width: 993px) {
     .hours {
         margin-left: 1em;
     }
@@ -40,19 +57,18 @@
     }
 }
 
-@media screen and (max-width:550px) {
+@media screen and (max-width: 550px) {
     .top-nav p {
         font-size: 1em;
         margin-right: 2em;
     }
 
     .contact a {
-        margin-right: .7em;
+        margin: 0;
     }
 }
 
 @media screen and (max-width: 380px) {
-
     .top-nav p {
         font-size: .9em;
         margin-right: .5em;

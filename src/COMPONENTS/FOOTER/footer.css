@@ -325,6 +325,14 @@
         text-align: center;
     }
 
+    .checkbox-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        width: 420px;
+
+    }
+
 
 }
 
@@ -369,6 +377,10 @@
 @media screen and (max-width: 450px) {
 
 
+    .footer-social {
+        align-self: center;
+    }
+
     .footer-map {
         min-height: 220px;
         min-width: 300px;
@@ -385,21 +397,17 @@
 
 
     }
-}
 
-@media screen and (max-width: 400px) {
     .checkbox-row {
         flex-direction: row;
-        align-items: flex-start;
+        align-items: center;
+        width: 80%;
     }
-
 }
+
+@media screen and (max-width: 400px) {}
 
 @media screen and (max-width: 350px) {
-    .checkbox-row {
-        flex-direction: row;
-        align-items: flex-start;
-    }
 
     .footer-contact {
         width: 80%;

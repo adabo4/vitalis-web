@@ -1,10 +1,10 @@
-#coupons {
+.coupons-section {
     background-color: rgb(64, 187, 192);
     margin: 2em 0;
     width: 100%;
 }
 
-#coupons h2 {
+.coupons-heading {
     text-align: center;
     font-size: 2em;
     margin: 1em;
@@ -12,16 +12,22 @@
     line-height: 1.1em;
 }
 
-.coupons-container {
+.coupons-list {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     width: 80%;
     margin: 0 auto;
+    padding: 0;
+    list-style: none;
 }
 
-.coupons-img img {
+.coupons-item {
+    margin: 0;
+}
+
+.coupons-image {
     width: 18em;
     height: 11.45em;
     object-fit: contain;
@@ -29,23 +35,17 @@
     border: 2px solid rgba(77, 77, 77, 0.65);
     box-shadow: 0 10px 20px rgba(33, 33, 33, 0.593);
     background-color: white;
+    transition: transform 0.3s ease-in-out;
 }
 
-.coupons-img img:hover {
+.coupons-image:hover {
     transform: scale(1.05);
-    transition: ease-in-out 0.3s;
 }
 
 /* gift coupons */
 
-#gift-coupons {
+.gift-section {
     margin: 2em 0;
-}
-
-.gift {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
 }
 
 .gift-container {
@@ -55,63 +55,85 @@
     box-shadow: 2px 3px 13px 5px rgba(0, 0, 0, 0.1);
 }
 
-.gift-container h2 {
+.gift-heading {
     text-align: left;
     font-size: 2em;
     width: 65%;
     padding: 1em;
 }
 
-.gift-container p {
+.gift-text {
     font-size: 1.1em;
-    padding: .5em 2em;
+    padding: 0.5em 2em;
 }
 
-.gift img {
+.gift-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.gift-item {
+    margin: 0;
+}
+
+.gift-link {
+    display: inline-block;
+}
+
+.gift-image {
     width: 100%;
     max-width: 30em;
-    margin: 2em;
+    margin: 1em;
     border: 1px solid rgba(64, 187, 192, 0.6);
 }
 
 @media screen and (max-width: 1200px) {
 
-    .gift-container h2,
-    .gift-container p {
+    .gift-heading,
+    .gift-text {
         text-align: center;
         width: 90%;
     }
 }
 
 @media screen and (max-width: 620px) {
-    .gift img {
+    .gift-image {
         width: 90%;
     }
 
-    .gift-container h2 {
+    .gift-heading {
         font-size: 1.7em;
+        margin: 0 auto;
+    }
+
+    .coupons-image {
+        margin: 2em auto;
     }
 
 }
 
 @media screen and (max-width: 555px) {
-    .gift-container h2 {
+    .gift-heading {
         font-size: 1.4em;
     }
 
-    .gift-container p {
-        padding: .5em;
+    .gift-text {
+        padding: 0.5em;
         margin: 0;
     }
 }
 
 @media screen and (max-width: 320px) {
-    .gift-container h2 {
-        font-size: 1.2m;
+    .gift-heading {
+        font-size: 1.2em;
     }
 
-    .gift-container p {
-        padding: .5em;
+    .gift-text {
+        padding: 0.5em;
         margin: 0;
     }
 }
