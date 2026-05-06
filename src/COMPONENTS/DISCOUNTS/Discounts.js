@@ -21,19 +21,19 @@ export default function Discounts() {
                 <ul className="discounts-list">
                     {discountsimg.map((item, index) => (
                         <li
-                            key={item.src || index}
+                            key={item.id || index}
                             ref={addToRefs}
                             className="discounts-item slide-in"
                         >
                             <a
-                                href={item.src}
+                                href={item.image}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="discounts-link"
                                 aria-label={`Otvoriť zľavu v novom okne: ${item.alt}`}
                             >
                                 <img
-                                    src={item.url}
+                                    src={item.image}
                                     alt={item.alt}
                                     className="discounts-image"
                                     loading="lazy"
