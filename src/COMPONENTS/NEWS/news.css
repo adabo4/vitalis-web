@@ -11,7 +11,9 @@
     justify-content: center;
     width: 70%;
     margin-bottom: 2em;
+    gap: 2rem;
 }
+
 
 .news-header {
     width: 100%;
