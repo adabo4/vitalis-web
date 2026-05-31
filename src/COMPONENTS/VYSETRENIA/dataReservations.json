@@ -7,7 +7,7 @@
       "timeStamp": "do 10 minút",
       "price": "5,00€",
       "text": "Rýchly test odhalí, či sa u vás rozvíja cukrovka, prípadne, či ju vaša liečba drží pod kontrolou.",
-      "bgImg": "./bgImg.png"
+      "bgImg": "/assets/bgImg.png"
     },
     {
       "id": 1,
@@ -16,7 +16,7 @@
       "timeStamp": "do 10 minút",
       "price": "5,00€",
       "text": "V prípade akútnej infekcie horných dýchacích ciest dokážeme s vysokou pravdepodobnosťou rozlíšiť vírusovú infekciu od bakteriálnej. ",
-      "bgImg": "./bgImgVirus.png"
+      "bgImg": "/assets/bgImgVirus.png"
     },
     {
       "id": 2,
@@ -25,7 +25,7 @@
       "timeStamp": "do 5 minút",
       "price": "2,00€",
       "text": "Jednoduché a rýchle meranie hladiny cukru v krvi, ktoré Vám pomôže predchádzať komplikáciám spojenými s cukrovkou.",
-      "bgImg": "./bgImg.png"
+      "bgImg": "/assets/bgImg.png"
     },
     {
       "id": 3,
@@ -34,7 +34,7 @@
       "timeStamp": "do 5 minút",
       "price": "1,00€",
       "text": "Zmeranie krvného tlaku, srdcového pulzu i detekcia nepravidelného srdcového rytmu.",
-      "bgImg": "./bgImgPressure.png"
+      "bgImg": "/assets/bgImgPressure.png"
     }
   ]
 }
