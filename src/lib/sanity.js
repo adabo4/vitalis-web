@@ -7,13 +7,16 @@ export const client = createClient({
   useCdn: false,
 });
 
-export const newsQuery = `*[_type == "news"] | order(date desc) {
-  _id,
-  title,
-  date,
-  text, 
-  image
-}`;
+export const newsQuery = `
+  *[_type == "news" && published == true]
+  | order(date desc) {
+    _id,
+    title,
+    date,
+    text,
+    image
+  }
+`;
 
 export const leafletQuery = `
   *[_type == "leaflet"][0]{
