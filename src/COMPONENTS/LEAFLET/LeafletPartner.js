@@ -31,10 +31,14 @@ export default function LeafletPartner({ openGallery }) {
   };
 
   useEffect(() => {
-    if (openGallery && galleryRef.current) {
-      galleryRef.current.openGallery();
-    }
-  }, [openGallery]);
+    if (!openGallery || !galleryRef.current || images.length === 0) return;
+
+    const timer = setTimeout(() => {
+      galleryRef.current.openGallery(0);
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, [openGallery, images]);
   return (
     <section
       aria-labelledby="leaflet-heading">

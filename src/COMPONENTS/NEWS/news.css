@@ -106,13 +106,13 @@
     width: 30%;
 }
 
-.terezia {
+.article {
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.terezia img {
+.article img {
     width: 150px;
     margin-top: 2rem;
 }
@@ -155,7 +155,7 @@
         width: 100%;
     }
 
-    .terezia {
+    .article {
         align-items: center;
         width: 100%;
         flex: 1;
@@ -195,11 +195,11 @@
         width: 100%;
     }
 
-    .terezia {
+    .article {
         flex-direction: column;
     }
 
-    .terezia img {
+    .article img {
         margin: 0;
     }
 

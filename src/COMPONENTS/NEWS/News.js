@@ -1,9 +1,21 @@
 import "./news.css";
 import useScrollIn from "../helpers/useScrollIn";
-import TereziaCompany from "./TereziaCompany"
+import { PortableText } from "@portabletext/react";
+import { client, newsQuery } from "../../lib/sanity";
+import { useEffect, useState } from "react";
+import { urlFor } from "../../lib/image";
 
 export default function News() {
     const addToRefs = useScrollIn();
+    const [news, setNews] = useState([])
+
+    useEffect(() => {
+        async function fetchNews() {
+            const data = await client.fetch(newsQuery);
+            setNews(data || [])
+        }
+        fetchNews()
+    }, [])
 
     return (
         <section
@@ -18,7 +30,7 @@ export default function News() {
                     </h2>
                 </header>
 
-                <article
+                {/* <article
                     ref={addToRefs}
                     className="news-item slide-in"
                     aria-label="Aktuálna novinka o promo akcii"
@@ -32,10 +44,47 @@ export default function News() {
                         <strong>Klorane</strong>, spojená s diagnostikou pleti.
                         Samozrejmosťou budú aj zľavy na každý jeden produkt.
                     </p>
-                </article>
+                </article> */}
 
-                <TereziaCompany></TereziaCompany>
+                {news.map((item) => {
+                    const imageUrl = item.image ? urlFor(item.image).url() : null;
+                    return (
+                        <>
+                            <article
+                                ref={addToRefs}
+                                key={item._id}
+                                className="article slide-in"
+                                aria-label="Aktuálna novinka o promo akcii"
+                            >
+                                <PortableText
+                                    value={item.text}
+                                    components={{
+                                        block: {
+                                            normal: ({ children }) => (
+                                                <p className="news-item news-text">
+                                                    {children}
+                                                </p>
+                                            ),
+                                        },
+                                    }}
+                                />
+                                {
+                                    imageUrl && (
+                                        <img
+                                            src={imageUrl}
+                                            alt={item.title || "Aktualita"}
+
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
+                                    )
+                                }
+                            </article>
+                        </>
+                    )
+                })}
+
             </div>
-        </section>
+        </section >
     );
 }
