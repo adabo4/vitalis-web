@@ -3,12 +3,10 @@ import "lightgallery/css/lg-zoom.css";
 import "lightgallery/css/lg-thumbnail.css";
 import "lightgallery/css/lg-autoplay.css";
 import "lightgallery/css/lg-share.css";
-import IMAGES from './partner.json'
 import './leaflet.scss';
 import { useEffect } from "react";
 import { useRef } from "react";
-
-
+import { useImages } from "../helpers/useImages";
 
 // import plugins if you need
 import lgThumbnail from "lightgallery/plugins/thumbnail";
@@ -18,10 +16,13 @@ import lgVideo from "lightgallery/plugins/video";
 import lgShare from "lightgallery/plugins/share";
 import LightGallery from "lightgallery/react/Lightgallery.es5";
 import "./leafletpartner.css";
-
+import { leafletQuery } from "../../lib/sanity";
+import { urlFor } from "../../lib/image";
 
 export default function LeafletPartner({ openGallery }) {
   const galleryRef = useRef(null);
+  const images = useImages(leafletQuery)
+
   const customStyle = {
     maxWidth: "250px",
     width: "200px",
@@ -41,17 +42,25 @@ export default function LeafletPartner({ openGallery }) {
         Partnerský leták
       </h2>
       <div className="container-leaflet" id="letak">
-        <LightGallery
-          onInit={(ref) => galleryRef.current = ref.instance}
-          speed={500}
-          plugins={[lgThumbnail, lgZoom, lgShare, lgVideo, lgAutoplay]}>
-          {
-            IMAGES && IMAGES.map((item, id) =>
-              <a key={id} data-lg-size="1240-1750" className="gallery-item" href={item.image} aria-label={`Otvoriť stranu letáku ${id + 1}`}>
-                <img className="img-responsive" src={item.image} alt={`Strana ${id + 1}`} style={customStyle} /></a>
-            )
-          }
-        </LightGallery>
+
+        {images.length > 0 && (
+          <LightGallery
+            onInit={(ref) => galleryRef.current = ref.instance}
+            speed={500}
+            plugins={[lgThumbnail, lgZoom, lgShare, lgVideo, lgAutoplay]}>
+            {
+              images && images.map((item, index) => {
+                const imageUrl = urlFor(item).url();
+                return (
+                  <a key={item._key || index} data-lg-size="1240-1750" className="gallery-item" href={imageUrl} aria-label={`Otvoriť stranu letáku ${index + 1}`}>
+                    <img className="img-responsive" src={imageUrl} alt={`Strana ${index + 1}`} style={customStyle} /></a>
+                )
+              }
+
+              )
+            }
+          </LightGallery>
+        )}
       </div>
     </section>
   )

@@ -1,23 +1,12 @@
 import "./discounts.css";
 import useScrollIn from "../helpers/useScrollIn";
-import { useEffect, useState } from "react";
-import { client, discountsQuery } from "../../lib/sanity";
+import { discountsQuery } from "../../lib/sanity";
 import { urlFor } from "../../lib/image"
-
+import { useImages } from "../helpers/useImages";
 
 export default function Discounts() {
     const addToRefs = useScrollIn();
-
-    const [images, setImages] = useState([]);
-
-    useEffect(() => {
-        async function fetchDiscounts() {
-            const data = await client.fetch(discountsQuery);
-            setImages(data?.images || []);
-        }
-
-        fetchDiscounts();
-    }, []);
+    const images = useImages(discountsQuery);
 
     return (
         <section
@@ -34,7 +23,7 @@ export default function Discounts() {
 
                 <ul className="discounts-list">
                     {images.map((item, index) => {
-                        const imageUrl = urlFor(item).width(500).height(500).url();
+                        const imageUrl = urlFor(item).url();
 
                         return (
 
