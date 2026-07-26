@@ -1,121 +1,125 @@
-/* .container-gdpr {
-    width: 100vw;
-} */
-
-#gdpr {
-    width: 55em;
-    height: auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    flex-wrap: wrap;
-    margin: auto;
+.gdpr-section {
+    width: 100%;
 
 }
 
-#gdpr h2 {
-    position: relative;
-    margin-top: 1em;
-    padding: 0.3em;
+.gdpr-container {
+    width: 100%;
+    max-width: 70rem;
+    margin-inline: auto;
+}
+
+#gdpr {
+    width: 100%;
+}
+
+.gdpr-header {
+    margin-bottom: 2.5rem;
     text-align: center;
 }
 
-/* #gdpr h2:after {
-        content: "";
-        position: absolute;
-        background: rgb(50, 183, 190);
-        height: 5px;
-        width: 8em;
-        bottom: 0;
-        left: 35%;
-        margin-left: auto;
-        margin-right: auto;
-    } */
-
-.title-underline {
-
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
+.gdpr-header h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1.25;
 }
 
+.title-underline {
+    display: block;
+    width: auto;
+    max-width: 12rem;
+    height: auto;
+    margin: 1rem auto 0;
+}
 
+.points {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.points>li {
+    margin-bottom: 2.5rem;
+    padding-left: 0.5rem;
+}
+
+.points h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+    line-height: 1.35;
+}
 
 #gdpr p {
-    line-height: 1.5em;
-    text-align: justify;
-    padding: .5em 0;
+    margin: 0;
+    padding: 0.5rem 0;
+    line-height: 1.7;
+    text-align: left;
+}
+
+#gdpr ul {
+    margin: 0.75rem 0;
+    padding-left: 1.5rem;
 }
 
 #gdpr ul li {
+    margin-bottom: 0.75rem;
     list-style-type: disc;
-
+    line-height: 1.7;
 }
 
-#gdpr ol li {
-    padding-left: 0;
+#gdpr a {
+    color: rgb(35, 145, 151);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
 
-#gdpr ul li p {
-    padding-left: 0;
+#gdpr a:hover {
+    text-decoration-thickness: 2px;
 }
 
+#gdpr a:focus-visible {
+    outline: 3px solid rgb(50, 183, 190);
+    outline-offset: 3px;
+}
 
+.gdpr-date {
+    margin-top: 2rem;
+    font-weight: 500;
+}
 
 @media screen and (min-width: 2560px) {
-    #gdpr {
-        width: 70em;
-    }
-
-}
-
-@media screen and (max-width: 1024px) {
-    #gdpr {
-        width: 50em;
-    }
-
-}
-
-@media screen and (max-width: 950px) {
-    #gdpr {
-        width: 45em;
-    }
-
-    .points li>ul {
-        /* border: 1px solid blue;*/
-        text-indent: 0;
-        padding-left: 1em;
-
-    }
-
-    #gdpr p {
-        text-align: left;
+    .gdpr-container {
+        max-width: 80rem;
     }
 }
 
 @media screen and (max-width: 768px) {
-    #gdpr {
-        width: 90%;
+    .gdpr-section {
+        padding: 2rem 1rem;
     }
 
+    .points {
+        padding-left: 1.25rem;
+    }
 
+    .points>li {
+        padding-left: 0.25rem;
+    }
 
-
-}
-
-@media screen and (max-width: 525px) {
-    #gdpr h2:after {
-        left: 25%;
-
+    #gdpr ul {
+        padding-left: 1.25rem;
     }
 }
 
-@media screen and (max-width: 486px) {
-    .points li>ul {
-        /* border: 1px solid blue;*/
-        text-indent: 0;
-        padding-left: 0;
+@media screen and (max-width: 480px) {
+    .gdpr-section {
+        padding-inline: 0.875rem;
+    }
 
+    .points {
+        padding-left: 1rem;
+    }
+
+    #gdpr ul {
+        padding-left: 1rem;
     }
 }

@@ -1,47 +1,58 @@
-import { useEffect } from 'react';
-import { pageview } from '../../lib/gtagHelper';
-import { useLocation } from 'react-router-dom';
-const GoogleAnalytics = ({ GA_MEASUREMENT_ID }) => {
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { pageview } from "../../lib/gtagHelper";
 
-    useEffect(() => {
-        const script1 = document.createElement('script');
-        script1.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-        script1.async = true;
-        document.head.appendChild(script1);
+export default function GoogleAnalytics({ GA_MEASUREMENT_ID }) {
+  const location = useLocation();
 
-        const script2 = document.createElement('script');
-        script2.innerHTML = `
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+  useEffect(() => {
+    if (!GA_MEASUREMENT_ID) {
+      return;
+    }
 
-      gtag('consent', 'default', {
-          'analytics_storage': 'denied'
-      });
+    window.dataLayer = window.dataLayer || [];
 
-      gtag('config', '${GA_MEASUREMENT_ID}', {
-          page_path: window.location.pathname,
-      });
-    `;
-        document.head.appendChild(script2);
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
 
-        return () => {
-            document.head.removeChild(script1);
-            document.head.removeChild(script2);
-        };
-    }, [GA_MEASUREMENT_ID]);
+    window.gtag("consent", "default", {
+      analytics_storage: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
 
-    const location = useLocation(); // Get the current location
+    const existingScript = document.querySelector(
+      `script[data-google-analytics="${GA_MEASUREMENT_ID}"]`,
+    );
 
-    useEffect(() => {
-        const url = location.pathname + location.search; // Construct the complete URL
+    if (!existingScript) {
+      const script = document.createElement("script");
 
-        pageview(GA_MEASUREMENT_ID, url); // Report the page view to Google Analytics
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+      script.async = true;
+      script.dataset.googleAnalytics = GA_MEASUREMENT_ID;
 
-    }, [location, GA_MEASUREMENT_ID]); // Execute the effect whenever location or GA_MEASUREMENT_ID changes
+      document.head.appendChild(script);
+    }
 
+    window.gtag("js", new Date());
 
-    return null;
-};
+    window.gtag("config", GA_MEASUREMENT_ID, {
+      send_page_view: false,
+    });
+  }, [GA_MEASUREMENT_ID]);
 
-export default GoogleAnalytics;
+  useEffect(() => {
+    if (!GA_MEASUREMENT_ID || !window.gtag) {
+      return;
+    }
+
+    const url = location.pathname + location.search + location.hash;
+
+    pageview(GA_MEASUREMENT_ID, url);
+  }, [location, GA_MEASUREMENT_ID]);
+
+  return null;
+}

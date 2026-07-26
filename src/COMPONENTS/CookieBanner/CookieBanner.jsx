@@ -1,80 +1,55 @@
-import React, { useState, useEffect } from 'react';
-import './cookieBanner.css';
-import { setLocalStorage, getLocalStorage } from '../../lib/storageHelper';
-import setCookie from '../../lib/cookieHelper';
-import { HashLink } from 'react-router-hash-link';
+import "./cookieBanner.css";
+import { HashLink } from "react-router-hash-link";
 
-const CookieBanner = ({ showBanner, setShowBanner }) => {
-    const [cookieConsent, setCookieConsent] = useState(null);
+import { setCookieConsent } from "../../lib/cookieConsent";
 
-    useEffect(() => {
-        const storedCookieConsent = getLocalStorage("cookie_consent", null);
+export default function CookieBanner() {
+  function handleConsentChange(status) {
+    setCookieConsent(status);
+  }
 
-        if (storedCookieConsent !== null) {
-            setCookieConsent(storedCookieConsent);
-        }
+  return (
+    <aside className="cookie-banner" aria-label="Nastavenia cookies">
+      <div className="cookie-banner-text">
+        <p>
+          Pre lepší online zážitok používame súbory cookies. Nevyhnutné cookies
+          sú potrebné na fungovanie stránky. Analytické cookies používame iba po
+          udelení vášho súhlasu.
+        </p>
 
-        const consentExpiration = getCookieExpiration("consent");
+        <p>
+          <HashLink
+            to="/cookies#cookies"
+            smooth
+            scroll={(element) =>
+              element.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              })
+            }
+          >
+            Vlastné nastavenie <span>cookies</span>
+          </HashLink>
+        </p>
+      </div>
 
+      <div className="cookie-banner-buttons">
+        <button
+          type="button"
+          className="decline-btn"
+          onClick={() => handleConsentChange("denied")}
+        >
+          Zakázať
+        </button>
 
-        if ((!cookieConsent && consentExpiration !== null && new Date(consentExpiration) < new Date())) {
-            setShowBanner(true);
-        }
-    }, [cookieConsent, setShowBanner]);
-
-    useEffect(() => {
-        const consentExpiration = getCookieExpiration("consent");
-        if (consentExpiration === null) {
-            setCookieConsent(null);
-            setShowBanner(true);
-        }
-    }, [cookieConsent, setShowBanner]);
-
-
-
-    const handleConsentChange = (consentStatus) => {
-        const newValue = consentStatus ? 'granted' : 'denied';
-        window.gtag("consent", 'update', {
-            'analytics_storage': newValue
-        });
-        setLocalStorage("cookie_consent", consentStatus);
-
-        setCookieConsent(consentStatus);
-
-        if (!consentStatus) {
-            setCookie("consent", "denied", 30);
-
-        } else {
-            setCookie("consent", "granted", 30);
-
-        }
-
-        setShowBanner(false);
-    };
-
-    const getCookieExpiration = (name) => {
-        const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
-        return match ? match[2] : null;
-    };
-
-    if (showBanner || cookieConsent === null) {
-        return (
-            <div className="cookie-banner">
-                <div className="cookie-banner-text">
-                    <div className="cookie-banner-text">
-                        <p>Pre lepší online zážitok používame súbory "cookies". Vďaka nim presnejšie analyzujeme návštevnosť a prispôsobujeme používateľské nastavenia. Súhlasíte so spracovaním súvisiacich osobných údajov?</p>
-                        <p><HashLink to="/cookies#cookies" spy={true} smooth={true} offset={50} duration={500} scroll={(el) => el.scrollIntoView({ behavior: 'smooth', block: 'start' })}> Vlastné nastavenie <span>cookies</span></HashLink></p>
-                    </div>
-                </div>
-                <div className="cookie-banner-buttons">
-                    <button className="decline-btn" onClick={() => handleConsentChange(false)}>Zakázať</button>
-                    <button className="accept-btn" onClick={() => handleConsentChange(true)}>Povoliť</button>
-                </div>
-            </div>
-        );
-    } else {
-        return null;
-    }
+        <button
+          type="button"
+          className="accept-btn"
+          onClick={() => handleConsentChange("granted")}
+        >
+          Povoliť
+        </button>
+      </div>
+    </aside>
+  );
 }
-
-export default CookieBanner;
