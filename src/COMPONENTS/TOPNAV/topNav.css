@@ -1,5 +1,5 @@
 .top-nav {
-    color: rgb(255, 255, 255);
+    color: rgb(20, 37, 37);
     background-color: rgb(64, 187, 192);
     display: flex;
     justify-content: space-between;
@@ -10,7 +10,7 @@
 
 .top-nav a {
     text-decoration: none;
-    color: rgb(255, 255, 255);
+    color: rgb(20, 37, 37);
 }
 
 .hours {
