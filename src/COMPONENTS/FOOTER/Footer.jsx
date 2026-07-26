@@ -355,7 +355,7 @@ export default function Footer() {
                     }
                   />
                   <label htmlFor={gdprId}>
-                    Vložením správy súhlasíte s{" "}
+                    Oboznámil som sa s{" "}
                     <HashLink
                       to="/gdpr#gdpr"
                       smooth
@@ -366,7 +366,7 @@ export default function Footer() {
                         })
                       }
                     >
-                      podmienkami ochrany osobných údajov
+                      informáciami o spracúvaní osobných údajov
                     </HashLink>
                     .
                   </label>
