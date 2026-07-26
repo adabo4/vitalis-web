@@ -355,7 +355,7 @@ export default function Footer() {
                     }
                   />
                   <label htmlFor={gdprId}>
-                    Oboznámil som sa s{" "}
+                    Oboznámil/a som sa s{" "}
                     <HashLink
                       to="/gdpr#gdpr"
                       smooth
