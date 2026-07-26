@@ -115,7 +115,7 @@ export default function CookiesAbout() {
             alt="Title Underline"
           />
 
-          <p className="cookie-info-text">
+          <p className="cookies-info-text">
             V zmysle Nariadenia Európskeho parlamentu a Rady (EÚ) 2016/679 z 27.
             apríla 2016 o ochrane fyzických osôb pri spracúvaní osobných údajov,
             ktorým sa zrušuje smernica 95/46/ES (ďalej len „všeobecné nariadenie

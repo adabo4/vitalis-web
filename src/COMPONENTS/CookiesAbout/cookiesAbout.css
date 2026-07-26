@@ -1,5 +1,5 @@
 .cookies-about-container {
-    width: min(1100px, calc(100% - 2rem));
+    width: min(1200px, calc(100% - 2rem));
     margin: 3rem auto 4rem;
     display: flex;
     flex-direction: column;
@@ -7,12 +7,12 @@
 }
 
 .cookies-box {
-    width: 100%;
+    width: 90%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 2rem;
-    padding: 1.5rem 2rem;
+    padding: 1rem;
     background-color: #f2f7f7;
     border: 1px solid rgba(64, 187, 192, 0.3);
     border-radius: 12px;
@@ -184,6 +184,7 @@
     font-size: 1.05rem;
     line-height: 1.75;
     text-align: left;
+
 }
 
 .cookies-info a {
@@ -215,6 +216,10 @@
     border: 1px solid #e4ecec;
     border-radius: 12px;
     box-shadow: 0 7px 22px rgba(0, 0, 0, 0.05);
+}
+
+.cookies-info-left {
+    height: auto;
 }
 
 /* Rovnaké nadpisy v oboch stĺpcoch */
@@ -410,6 +415,7 @@
 
     .cookies-info-top p {
         text-align: left;
+        padding: 1rem;
     }
 }
 
@@ -420,7 +426,11 @@
     .cookies-about-container,
     .cookies-info,
     .cookie-types-section {
-        width: min(100% - 1.25rem, 1200px);
+        width: min(100% - 2rem, 1200px);
+    }
+
+    .cookies-about-container {
+        width: 100%;
     }
 
     .cookies-about-container {
@@ -430,8 +440,9 @@
     .cookies-box {
         flex-direction: column;
         align-items: stretch;
+        margin: 0 auto;
         gap: 1.25rem;
-        padding: 1.25rem;
+        padding: 1rem;
     }
 
     .cookies-box-text {

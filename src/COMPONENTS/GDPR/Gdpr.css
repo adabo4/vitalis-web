@@ -92,10 +92,20 @@
     }
 }
 
+@media screen and (max-width: 993px) {
+    .gdpr-header {
+        margin: 2.5rem 0;
+    }
+
+}
+
 @media screen and (max-width: 768px) {
     .gdpr-section {
         padding: 2rem 1rem;
+        width: 90%;
     }
+
+
 
     .points {
         padding-left: 1.25rem;
