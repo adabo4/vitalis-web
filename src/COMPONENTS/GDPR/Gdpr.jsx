@@ -83,7 +83,7 @@ export default function Gdpr() {
               </ul>
             </li>
 
-            <li>
+            {/* <li>
               <h2>Príjemcovia osobných údajov</h2>
 
               <p>
@@ -109,18 +109,119 @@ export default function Gdpr() {
                   súhlasu návštevníka.
                 </li>
               </ul>
+            </li> */}
+            {/* <li>
+              <h2>Príjemcovia osobných údajov</h2>
+
+              <p>
+                Prevádzkovateľ pri prevádzke webovej stránky využíva služby
+                externých poskytovateľov, ktorí môžu v nevyhnutnom rozsahu
+                spracúvať osobné údaje v súvislosti s poskytovaním svojich
+                služieb.
+              </p>
+
+              <ul>
+                <li>
+                  <strong>OpenAI</strong> – poskytovateľ technológie umelej
+                  inteligencie využívanej AI asistentom. Pri použití AI
+                  asistenta môže byť poskytovateľovi odoslaný text správy
+                  používateľa a nevyhnutný kontext predchádzajúcej komunikácie
+                  za účelom vytvorenia odpovede.
+                </li>
+
+                <li>
+                  <strong>Upstash</strong> – poskytovateľ databázovej služby
+                  využívanej na technické zabezpečenie AI asistenta a ochranu
+                  pred jeho nadmerným alebo automatizovaným používaním. Na tento
+                  účel môže byť v nevyhnutnom rozsahu použitý sieťový
+                  identifikátor používateľa, najmä IP adresa.
+                </li>
+
+                <li>
+                  <strong>Google Ireland Limited / Google LLC</strong> –
+                  poskytovateľ služieb elektronickej pošty využívaných na
+                  doručovanie správ odoslaných prostredníctvom kontaktného
+                  formulára alebo pri odovzdaní otázky AI asistenta lekárnikovi.
+                </li>
+
+                <li>
+                  <strong>Google Ireland Limited</strong> – poskytovateľ
+                  analytickej služby Google Analytics 4, ktorá sa používa na
+                  vyhodnocovanie návštevnosti webovej stránky výlučne po udelení
+                  súhlasu návštevníka.
+                </li>
+
+                <li>
+                  <strong>Vercel Inc.</strong> – poskytovateľ hostingovej a
+                  serverovej infraštruktúry webovej stránky. V súvislosti s
+                  poskytovaním tejto služby môžu byť spracúvané technické údaje
+                  potrebné na prevádzku, zabezpečenie a doručovanie webovej
+                  stránky.
+                </li>
+              </ul>
+            </li> */}
+            <li>
+              <h2>Príjemcovia osobných údajov</h2>
+
+              <p>
+                Prevádzkovateľ pri prevádzke webovej stránky využíva služby
+                externých poskytovateľov, ktorí môžu v nevyhnutnom rozsahu
+                spracúvať osobné údaje v súvislosti s poskytovaním svojich
+                služieb.
+              </p>
+
+              <ul>
+                <li>
+                  <strong>OpenAI</strong> – poskytovateľ technológie umelej
+                  inteligencie využívanej AI asistentom. Pri použití AI
+                  asistenta môže byť poskytovateľovi odoslaný text správy
+                  používateľa a nevyhnutný kontext predchádzajúcej komunikácie
+                  za účelom vytvorenia odpovede.
+                </li>
+
+                <li>
+                  <strong>Upstash</strong> – poskytovateľ databázovej služby
+                  Upstash Redis využívanej na technické zabezpečenie AI
+                  asistenta a ochranu služby pred nadmerným alebo
+                  automatizovaným používaním. Na tento účel môže byť spracúvaný
+                  sieťový identifikátor používateľa, najmä IP adresa.
+                </li>
+
+                <li>
+                  <strong>Vercel Inc.</strong> – poskytovateľ hostingovej a
+                  serverovej infraštruktúry webovej stránky a jej serverových
+                  API funkcií. Pri poskytovaní služby môžu byť spracúvané
+                  technické údaje potrebné na doručenie, prevádzku a
+                  zabezpečenie webovej stránky.
+                </li>
+
+                <li>
+                  <strong>Google Ireland Limited / Google LLC</strong> –
+                  poskytovateľ služieb elektronickej pošty využívaných na
+                  doručovanie správ odoslaných prostredníctvom kontaktného
+                  formulára.
+                </li>
+
+                <li>
+                  <strong>Google Ireland Limited</strong> – poskytovateľ
+                  analytickej služby Google Analytics 4, ktorá sa používa na
+                  vyhodnocovanie návštevnosti webovej stránky výlučne po udelení
+                  súhlasu návštevníka.
+                </li>
+              </ul>
             </li>
 
             <li>
               <h2>Prenos osobných údajov do tretích krajín</h2>
 
               <p>
-                Pri využívaní niektorých služieb tretích strán môže dochádzať k
-                prenosu osobných údajov mimo Európskeho hospodárskeho priestoru.
-                Prevádzkovateľ zabezpečuje, aby sa takéto prenosy uskutočňovali
-                iba pri splnení podmienok ustanovených kapitolou V GDPR, najmä
-                na základe primeraných záruk poskytovaných jednotlivými
-                poskytovateľmi služieb.
+                Pri využívaní niektorých externých poskytovateľov služieb môže
+                dochádzať k spracúvaniu alebo prenosu osobných údajov mimo
+                Európskeho hospodárskeho priestoru. Takéto prenosy sa
+                uskutočňujú v súlade s kapitolou V GDPR, najmä na základe
+                rozhodnutia Európskej komisie o primeranosti alebo s využitím
+                primeraných záruk, ako sú štandardné zmluvné doložky schválené
+                Európskou komisiou.
               </p>
             </li>
 
@@ -269,6 +370,73 @@ export default function Gdpr() {
             </li>
 
             <li>
+              <h2>AI asistent a spracúvanie osobných údajov</h2>
+              <p>
+                Na webovej stránke je návštevníkom k dispozícii AI asistent,
+                ktorý slúži na poskytovanie všeobecných informácií týkajúcich sa
+                Lekárne Vitalis, jej služieb, otváracích hodín a ďalších
+                informácií súvisiacich s prevádzkou lekárne.
+              </p>
+              <p>
+                Na spracovanie otázok používateľa využíva prevádzkovateľ
+                technológiu umelej inteligencie poskytovanú spoločnosťou OpenAI.
+                Text správy používateľa a nevyhnutný kontext predchádzajúcej
+                komunikácie môžu byť za účelom vytvorenia odpovede odoslané
+                poskytovateľovi tejto služby.
+              </p>
+              <p>
+                <p>
+                  Údaje odosielané prostredníctvom OpenAI API nie sú
+                  poskytovateľom štandardne používané na trénovanie alebo
+                  zlepšovanie jeho modelov, pokiaľ prevádzkovateľ výslovne
+                  nepovolí ich zdieľanie na tento účel. V rámci zabezpečenia
+                  služby však môžu byť údaje spracúvané v súlade s podmienkami a
+                  pravidlami uchovávania poskytovateľa služby.
+                </p>
+              </p>
+              <p>
+                AI asistent nie je určený na poskytovanie individuálnej
+                zdravotnej starostlivosti, stanovenie diagnózy ani poskytovanie
+                individuálnych odporúčaní týkajúcich sa liečby. Používateľ by
+                preto do AI asistenta nemal zadávať meno, kontaktné údaje, rodné
+                číslo, údaje zo zdravotnej dokumentácie, informácie o zdravotnom
+                stave ani iné osobné alebo citlivé údaje, ktoré nie sú potrebné
+                na zodpovedanie všeobecnej otázky.
+              </p>
+
+              <p>
+                Prevádzkovateľ môže v nevyhnutnom rozsahu spracúvať technické
+                údaje potrebné na zabezpečenie prevádzky a ochrany AI asistenta
+                pred zneužitím, najmä sieťové identifikátory, ako je IP adresa.
+              </p>
+
+              <p>
+                Osobné údaje získané týmto spôsobom prevádzkovateľ spracúva iba
+                v rozsahu potrebnom na zabezpečenie komunikácie, vybavenie
+                požiadavky používateľa, prevádzku AI asistenta a ochranu webovej
+                stránky a jej služieb pred zneužitím.
+              </p>
+
+              <p>
+                <strong>Právny základ spracúvania:</strong> Spracúvanie údajov
+                potrebných na prevádzku AI asistenta, vybavenie otázky
+                používateľa a ochranu služby pred zneužitím sa uskutočňuje na
+                základe oprávneného záujmu prevádzkovateľa podľa čl. 6 ods. 1
+                písm. f) GDPR, ktorým je zabezpečenie komunikácie so zákazníkmi,
+                poskytovanie informácií o službách prevádzkovateľa a bezpečná
+                prevádzka webovej stránky.
+              </p>
+
+              <p>
+                Konverzácia s AI asistentom nie je prevádzkovateľom používaná na
+                vytváranie používateľského profilu ani na marketingové účely.
+                Prevádzkovateľ odosiela poskytovateľovi AI služby iba údaje
+                potrebné na spracovanie konkrétnej otázky a súvisiaceho kontextu
+                komunikácie.
+              </p>
+            </li>
+
+            <li>
               <h2>Analytika návštevnosti webovej stránky</h2>
 
               <p>
@@ -343,7 +511,7 @@ export default function Gdpr() {
             </li>
           </ol>
 
-          <p className="gdpr-date">Posledná aktualizácia: 24.07.2026</p>
+          <p className="gdpr-date">Posledná aktualizácia: 05.09.2026</p>
         </div>
       </div>
     </section>

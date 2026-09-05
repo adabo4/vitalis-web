@@ -15,6 +15,7 @@ import LeafletPartner from "./COMPONENTS/LEAFLET/LeafletPartner";
 import { Helmet } from "react-helmet";
 import { getSEOData } from "./utils/seoData";
 import Footer from "./COMPONENTS/FOOTER/Footer";
+import Chatbot from "./COMPONENTS/Chatbot/Chatbot";
 
 import { CONSENT_CHANGE_EVENT, getCookieConsent } from "./lib/cookieConsent";
 
@@ -110,6 +111,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <Chatbot></Chatbot>
     </div>
   );
 }

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import emailjs from "@emailjs/browser";
 import { useLocation, useNavigate } from "react-router-dom";
 import Recap from "./Recap";
 import Modal from "./Modal";
@@ -30,10 +29,6 @@ export default function ReservationForm() {
   const errormsg = "Toto pole je povinné.";
 
   const [closeModal, setCloseModal] = useState(false);
-
-  const service_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-  const template_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID_RESERVATION_FORM;
-  const public_ID = import.meta.env.VITE_EMAILJS_PUBLIC_ID;
 
   const [modalContent, setModalContent] = useState({
     title: "",
@@ -180,7 +175,7 @@ export default function ReservationForm() {
     setSubmitted(true);
     setSend("Odosiela sa...");
 
-    const templateParams = {
+    const reservationData = {
       date: formattedDate,
       about: about,
       price: price ? price : "Zdarma",
@@ -225,36 +220,58 @@ export default function ReservationForm() {
       return;
     }
 
-    // emailjs.send(
-    //     import.meta.env.VITE_EMAILJS_SERVICE_ID,     // EmailJS service ID
-    //     import.meta.env.VITE_EMAILJS_TEMPLATE_ID,    // EmailJS template ID
-    //     templateParams,
-    //     import.meta.env.VITE_EMAILJS_PUBLIC_ID      // Your public EmailJS user ID
-    // )
+    try {
+      // 1. Uloženie rezervácie
+      const appointmentRef = collection(db, "reservations");
 
-    emailjs
-      .send(service_ID, template_ID, templateParams, public_ID)
-
-      .then(async (res) => {
-        const appointmentRef = collection(db, "reservations");
-        await addDoc(appointmentRef, {
-          first_name: formData.first_name,
-          last_name: formData.last_name,
-          email: formData.email,
-          appointmentTime,
-          date2: formattedDate,
-          about,
-          price: price ? price : "Zdarma",
-          createdAt: new Date(),
-        });
-        openSuccessModal();
-        resetFormState();
-      })
-      .catch((err) => {
-        console.error("Nastala chyba v odoslaní mailu.", err);
-        openErrorModal();
-        resetFormState();
+      await addDoc(appointmentRef, {
+        first_name: formData.first_name,
+        last_name: formData.last_name,
+        email: formData.email,
+        appointmentTime,
+        date2: formattedDate,
+        about,
+        price: price ? price : "Zdarma",
+        createdAt: new Date(),
       });
+
+      // 2. Email je už iba notifikácia
+      try {
+        const response = await fetch("/api/send-reservation", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            date: formattedDate,
+            about,
+            price: price ? price : "Zdarma",
+            time: appointmentTime,
+            first_name: formData.first_name,
+            last_name: formData.last_name,
+            email: formData.email,
+          }),
+        });
+
+        if (!response.ok) {
+          console.error("Rezervácia bola uložená, ale email sa neposlal.");
+        }
+      } catch (emailError) {
+        console.error(
+          "Rezervácia bola uložená, ale email sa neposlal.",
+          emailError,
+        );
+      }
+
+      // Rezervácia existuje => úspech
+      openSuccessModal();
+      resetFormState();
+    } catch (err) {
+      console.error("Rezerváciu sa nepodarilo uložiť.", err);
+
+      openErrorModal();
+      resetFormState();
+    }
   };
 
   return (

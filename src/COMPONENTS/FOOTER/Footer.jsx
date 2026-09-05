@@ -1,19 +1,11 @@
 import "./footer.css";
 import { AiOutlineHome } from "react-icons/ai";
 import { BsFacebook } from "react-icons/bs";
-import emailjs from "@emailjs/browser";
-import { useRef, useState, useId } from "react";
+import { useState, useId } from "react";
 import { HashLink } from "react-router-hash-link";
 
 export default function Footer() {
   const year = new Date().getFullYear();
-
-  const serviceID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-  const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID_CONTACT_FORM;
-  const publicID = import.meta.env.VITE_EMAILJS_PUBLIC_ID;
-
-  const formRef = useRef(null);
-
   const nameId = useId();
   const emailId = useId();
   const messageId = useId();
@@ -134,7 +126,23 @@ export default function Footer() {
       setIsLoading(true);
       setSubmitMessage("");
 
-      await emailjs.sendForm(serviceID, templateID, formRef.current, publicID);
+      const response = await fetch("/api/send-email", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: values.user_name,
+          email: values.user_email,
+          message: values.message,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Email sa nepodarilo odoslať.");
+      }
 
       setSubmitMessage("Email bol úspešne odoslaný.");
       setValues({
@@ -249,12 +257,7 @@ export default function Footer() {
                 Kontaktujte nás
               </h2>
 
-              <form
-                ref={formRef}
-                className="footer-form"
-                onSubmit={sendEmail}
-                noValidate
-              >
+              <form className="footer-form" onSubmit={sendEmail} noValidate>
                 <div className="form-row">
                   <div className="field">
                     <label htmlFor={nameId}>Meno</label>
