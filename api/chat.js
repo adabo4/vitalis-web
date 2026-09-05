@@ -6,10 +6,6 @@ import { getPharmacyDuty } from "./getPharmacyDuty";
 
 console.log("CHAT MODULE LOADED:", new Date().toISOString());
 
-const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
-});
-
 const redis = Redis.fromEnv();
 
 const ratelimit = new Ratelimit({
@@ -92,6 +88,8 @@ export default {
         console.log("CHAT REQUEST START:", new Date().toISOString());
         console.time("TOTAL");
 
+
+
         if (request.method !== "POST") {
             return Response.json(
                 { error: "Method not allowed" },
@@ -101,6 +99,15 @@ export default {
 
 
         try {
+
+            console.log(
+                "OPENAI KEY EXISTS:",
+                !!process.env.OPENAI_API_KEY
+            );
+
+            const openai = new OpenAI({
+                apiKey: process.env.OPENAI_API_KEY,
+            });
             // --------------------------------
             // 1. BODY
             // --------------------------------
