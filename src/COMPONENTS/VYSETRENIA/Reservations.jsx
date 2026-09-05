@@ -22,8 +22,8 @@ export default function Reservations() {
           </h1>
 
           <p className="reservations-text">
-            Profesionálnym prístrojom Vám priamo v lekárni zmeriame hodnotu CRP,
-            glykovaného hemoglobínu či krvného tlaku.
+            Priamo v našej lekárni vám pomocou profesionálnych prístrojov
+            zmeriame hladinu cukru v krvi aj krvný tlak.
           </p>
         </header>
 
