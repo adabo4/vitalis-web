@@ -37,26 +37,30 @@ export default function App() {
   useEffect(() => {
     if (!location.hash) return;
 
-    const id = location.hash.replace("#", "");
+    const id = location.hash.slice(1);
+
     let attempts = 0;
     let timeoutId;
 
     const scrollToHash = () => {
       const element = document.getElementById(id);
 
-      if (element) {
-        console.log("APP HASH SCROLL:", id);
+      if (!element) {
+        if (attempts < 30) {
+          attempts += 1;
+          timeoutId = setTimeout(scrollToHash, 100);
+        }
+
+        return;
+      }
+
+      // Počkáme, kým sa stránka po zmene route dorenderuje.
+      timeoutId = setTimeout(() => {
         element.scrollIntoView({
           behavior: "smooth",
           block: "start",
         });
-        return;
-      }
-
-      if (attempts < 20) {
-        attempts += 1;
-        timeoutId = setTimeout(scrollToHash, 100);
-      }
+      }, 300);
     };
 
     scrollToHash();

@@ -153,7 +153,6 @@ export default function NavBar({
           <HashLink
             to="/news#news"
             style={customStyle}
-            smooth
             onClick={() => navClick("Navigation", "News link clicked")}
           >
             Aktuality
@@ -164,7 +163,6 @@ export default function NavBar({
           <HashLink
             to="/onas#onas"
             style={customStyle}
-            smooth
             onClick={() => navClick("Navigation", "O nás link clicked")}
           >
             O nás
@@ -172,12 +170,7 @@ export default function NavBar({
         </li>
 
         <li>
-          <HashLink
-            to="/letak#letak"
-            style={customStyle}
-            smooth
-            onClick={letakClick}
-          >
+          <HashLink to="/letak#letak" style={customStyle} onClick={letakClick}>
             Leták
           </HashLink>
         </li>
@@ -186,7 +179,6 @@ export default function NavBar({
           <HashLink
             to="/dermocentrum#dermocentrum"
             style={customStyle}
-            smooth
             onClick={() => navClick("Navigation", "Dermocentrum link clicked")}
           >
             Dermocentrum
@@ -197,7 +189,6 @@ export default function NavBar({
           <HashLink
             to="/poukazky#coupons"
             style={customStyle}
-            smooth
             onClick={poukazkyClick}
           >
             Poukážky
@@ -208,7 +199,6 @@ export default function NavBar({
           <HashLink
             to="/vysetrenie#appointments"
             style={customStyle}
-            smooth
             onClick={() => navClick("Navigation", "Vyšetrenia link clicked")}
           >
             Vyšetrenia v lekárni
@@ -219,7 +209,6 @@ export default function NavBar({
           <HashLink
             to="/kontakt#kontakt"
             style={customStyle}
-            smooth
             onClick={() => navClick("Navigation", "Kontakt link clicked")}
           >
             Kontakt
