@@ -34,6 +34,40 @@ export default function App() {
 
   const location = useLocation();
 
+  useEffect(() => {
+    if (!location.hash) return;
+
+    const id = location.hash.replace("#", "");
+    let attempts = 0;
+    let timeoutId;
+
+    const scrollToHash = () => {
+      const element = document.getElementById(id);
+
+      if (element) {
+        console.log("APP HASH SCROLL:", id);
+        element.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+        return;
+      }
+
+      if (attempts < 20) {
+        attempts += 1;
+        timeoutId = setTimeout(scrollToHash, 100);
+      }
+    };
+
+    scrollToHash();
+
+    return () => {
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+      }
+    };
+  }, [location.pathname, location.hash]);
+
   const { title, description } = getSEOData(location.pathname);
 
   useEffect(() => {
