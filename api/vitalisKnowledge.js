@@ -8,17 +8,19 @@ Adresa: Trhová 4, 917 01 Trnava
 
 ## Otváracie hodiny
 
-Pondelok: 7:30 – 17:00
-Utorok: 7:30 – 17:00
-Streda: 7:30 – 17:00
-Štvrtok: 7:30 – 17:00
-Piatok: 7:30 – 17:00
+Pondelok: 8:00 – 17:00
+Utorok: 8:00 – 17:00
+Streda: 8:00 – 17:00
+Štvrtok: 8:00 – 17:00
+Piatok: 8:00 – 17:00
 Sobota: zatvorené
 Nedeľa: zatvorené
 
 Zhrnutie:
-Lekáreň je otvorená od pondelka do piatka od 7:30 do 17:00.
+Lekáreň je otvorená od pondelka do piatka od 8:00 do 17:00.
 V sobotu a nedeľu je zatvorená.
+
+Výnimka v otváracích hodinách: Dňa 15. 9. 2026 (sviatok Sedembolestnej Panny Márie) je Lekáreň Vitalis OTVORENÁ v štandardných otváracích hodinách 8:00 – 17:00. 
 
 ## Kontakty
 
