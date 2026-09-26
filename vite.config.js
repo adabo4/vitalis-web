@@ -6,4 +6,7 @@ export default defineConfig({
     build: {
         outDir: "build",
     },
+    esbuild: {
+        pure: ['console.log', 'console.debug'],
+    },
 });

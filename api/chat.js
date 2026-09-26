@@ -1,18 +1,12 @@
 import OpenAI from "openai";
-import { Redis } from "@upstash/redis";
-import { Ratelimit } from "@upstash/ratelimit";
+import {
+    chatRateLimiter,
+    getClientIp,
+} from "../src/utils/rateLimiter";
 import { systemPrompt } from "./systemPrompt";
 import { getPharmacyDuty } from "./getPharmacyDuty";
 
 console.log("CHAT MODULE LOADED:", new Date().toISOString());
-
-const redis = Redis.fromEnv();
-
-const ratelimit = new Ratelimit({
-    redis,
-    limiter: Ratelimit.slidingWindow(20, "1 h"),
-    analytics: false,
-});
 
 const MAX_MESSAGE_LENGTH = 500;
 const MAX_MESSAGES = 10;
@@ -175,15 +169,10 @@ export default {
             // 4. RATE LIMIT
             // --------------------------------
 
-            const forwardedFor =
-                request.headers.get("x-forwarded-for");
-
-            const ip = forwardedFor
-                ? forwardedFor.split(",")[0].trim()
-                : "unknown";
+            const ip = getClientIp(request);
 
             const rateLimitResult =
-                await ratelimit.limit(`chat:${ip}`);
+                await chatRateLimiter.limit(`chat:${ip}`);
 
             if (!rateLimitResult.success) {
                 return Response.json(

@@ -1,4 +1,8 @@
 import nodemailer from "nodemailer";
+import {
+    contactRateLimiter,
+    getClientIp,
+} from "../src/utils/rateLimiter.js";
 
 function escapeHtml(value = "") {
     return value
@@ -17,13 +21,30 @@ export default async function handler(req, res) {
     }
 
     try {
-        const { name, email, message } = req.body;
+        const { name, email, message, company } = req.body;
+
+        if (company?.trim()) {
+            return res.status(200).json({ success: true });
+        }
 
         if (!name?.trim() || !email?.trim() || !message?.trim()) {
             return res.status(400).json({
                 error: "Chýbajú povinné údaje.",
             });
         }
+
+        const ip = getClientIp(req);
+
+        const rateLimitResult =
+            await contactRateLimiter.limit(`contact:${ip}`);
+
+        if (!rateLimitResult.success) {
+            return res.status(429).json({
+                error: "Príliš veľa správ. Skúste to znova o niekoľko minút.",
+            });
+        }
+
+
 
         const transporter = nodemailer.createTransport({
             service: "gmail",

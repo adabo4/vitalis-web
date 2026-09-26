@@ -1,7 +1,7 @@
 import "./footer.css";
 import { AiOutlineHome } from "react-icons/ai";
 import { BsFacebook } from "react-icons/bs";
-import { useState, useId } from "react";
+import { useState, useId, useRef } from "react";
 import { HashLink } from "react-router-hash-link";
 
 export default function Footer() {
@@ -15,6 +15,8 @@ export default function Footer() {
   const [isChecked, setIsChecked] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
+
+  const companyRef = useRef(null);
 
   const [values, setValues] = useState({
     user_name: "",
@@ -135,6 +137,7 @@ export default function Footer() {
           name: values.user_name,
           email: values.user_email,
           message: values.message,
+          company: companyRef.current?.value || "",
         }),
       });
 
@@ -144,7 +147,7 @@ export default function Footer() {
         throw new Error(data.error || "Email sa nepodarilo odoslať.");
       }
 
-      setSubmitMessage("Email bol úspešne odoslaný.");
+      setSubmitMessage("Správa bola úspešne odoslaná.");
       setValues({
         user_name: "",
         user_email: "",
@@ -160,7 +163,8 @@ export default function Footer() {
     } catch (error) {
       console.error(error);
       setSubmitMessage(
-        "Vyskytol sa problém s odoslaním správy. Skúste to prosím znova neskôr.",
+        error.message ||
+          "Vyskytol sa problém s odoslaním správy. Skúste to prosím znova neskôr.",
       );
     } finally {
       setIsLoading(false);
@@ -384,6 +388,27 @@ export default function Footer() {
                     {errors.gdpr}
                   </p>
                 )}
+
+                <div
+                  style={{
+                    position: "absolute",
+                    left: "-9999px",
+                    width: "1px",
+                    height: "1px",
+                    overflow: "hidden",
+                  }}
+                  aria-hidden="true"
+                >
+                  <label htmlFor="company">Company</label>
+                  <input
+                    ref={companyRef}
+                    id="company"
+                    name="company"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
 
                 <div className="form-actions">
                   <button
