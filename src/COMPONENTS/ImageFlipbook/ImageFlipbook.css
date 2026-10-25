@@ -1,0 +1,574 @@
+/* ========================================
+   WRAPPER
+======================================== */
+
+.image-flipbook-wrapper {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 20px;
+
+    overflow: hidden;
+}
+
+
+/* ========================================
+   LOADING
+======================================== */
+
+.image-flipbook-loading {
+    width: 100%;
+
+    text-align: center;
+}
+
+
+/* ========================================
+   VIEWER
+======================================== */
+
+.image-flipbook {
+    width: 100%;
+
+    height: var(--viewer-height, 750px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* ========================================
+   CENTERING WRAPPER
+
+   Desktop:
+   - cover
+   - dvojstrana
+   - posledná strana
+
+   Mobile:
+   - jedna strana
+======================================== */
+
+.image-book-center {
+    width: fit-content;
+
+    flex-shrink: 0;
+
+    transition:
+        transform 0.35s ease;
+
+    /*
+       Potrebujeme vlastné touch gestures:
+       swipe, pinch a pan.
+    */
+    touch-action: none;
+
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+
+/* ========================================
+   CURSOR
+======================================== */
+
+.image-book-center:has(.is-zoomed) {
+    cursor: grab;
+}
+
+.image-book-center:has(.is-dragging) {
+    cursor: grabbing;
+}
+
+
+/* ========================================
+   ZOOM + PAN
+======================================== */
+
+.image-book-scale {
+    width: fit-content;
+
+    flex-shrink: 0;
+
+    transform-origin:
+        center center;
+
+    transition:
+        transform 0.2s ease;
+
+    touch-action: none;
+
+    will-change: transform;
+}
+
+.image-book-scale.is-zoomed {
+    cursor: grab;
+}
+
+.image-book-scale.is-dragging {
+    cursor: grabbing;
+
+    transition: none;
+}
+
+
+/* ========================================
+   PAGE
+======================================== */
+
+.image-page {
+    background: #fff;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.08),
+        0 8px 24px rgba(0, 0, 0, 0.08);
+
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+
+/* ========================================
+   PAGE IMAGE
+======================================== */
+
+.image-page img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    -webkit-user-select: none;
+    user-select: none;
+
+    pointer-events: none;
+
+    -webkit-user-drag: none;
+}
+
+/*MOBILE ARROWS */
+
+.mobile-page-arrow {
+    display: none;
+}
+
+@media (max-width: 599px) {
+    .mobile-page-arrow {
+        position: absolute;
+
+        top: 50%;
+        transform: translateY(-50%);
+
+        z-index: 2;
+        /*bolo 20*/
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 36px;
+        height: 60px;
+
+        padding: 0;
+
+        border: none;
+        border-radius: 6px;
+
+        background: rgba(255, 255, 255, 0.75);
+        color: #777;
+
+        font-size: 44px;
+        font-weight: 300;
+        line-height: 1;
+
+        cursor: pointer;
+
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+        touch-action: manipulation;
+
+        transition:
+            background-color 0.15s ease,
+            opacity 0.15s ease;
+    }
+
+    .mobile-page-arrow-left {
+        left: 8px;
+    }
+
+    .mobile-page-arrow-right {
+        right: 8px;
+    }
+
+    .mobile-page-arrow:active {
+        background: rgba(255, 255, 255, 0.95);
+    }
+}
+
+
+/* ========================================
+   TOOLBAR
+======================================== */
+
+.image-flipbook-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+    margin-bottom: 1rem;
+    background: #fff;
+    border:
+        1px solid #e5e5e5;
+    border-radius: 8px;
+    box-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.1);
+    user-select: none;
+    z-index: 3;
+}
+
+
+/* ========================================
+   TOOLBAR BUTTONS
+======================================== */
+
+.image-flipbook-toolbar button {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: #333;
+
+    font-size: 22px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease,
+        opacity 0.15s ease;
+}
+
+
+/* ========================================
+   TOOLBAR HOVER
+======================================== */
+
+.image-flipbook-toolbar button:hover:not(:disabled) {
+    background: #f1f1f1;
+}
+
+
+/* ========================================
+   DISABLED
+======================================== */
+
+.image-flipbook-toolbar button:disabled {
+    opacity: 0.3;
+
+    cursor: default;
+}
+
+
+/* ========================================
+   ZOOM VALUE
+======================================== */
+
+.image-flipbook-toolbar .zoom-value {
+    width: auto;
+
+    min-width: 58px;
+
+    padding: 0 8px;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* ========================================
+   DIVIDER
+======================================== */
+
+.toolbar-divider {
+    width: 1px;
+    height: 26px;
+
+    flex-shrink: 0;
+
+    margin: 0 4px;
+
+    background: #ddd;
+}
+
+
+/* ========================================
+   PAGE COUNTER
+======================================== */
+
+.image-page-counter {
+    min-width: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    flex-shrink: 0;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    color: #333;
+
+    user-select: none;
+}
+
+.page-divider {
+    color: #aaa;
+}
+
+
+/* ========================================
+   TABLET
+   600px - 1023px
+======================================== */
+
+@media (min-width: 600px) and (max-width: 1023px) {
+
+    .image-flipbook-wrapper {
+        gap: 16px;
+    }
+
+    .image-flipbook-toolbar {
+        gap: 6px;
+
+        padding: 7px 10px;
+    }
+
+    .image-flipbook-toolbar button {
+        width: 38px;
+        height: 38px;
+
+        font-size: 21px;
+    }
+
+    .image-flipbook-toolbar .zoom-value {
+        min-width: 56px;
+
+        padding: 0 6px;
+    }
+
+    .image-page-counter {
+        min-width: 64px;
+    }
+}
+
+
+/* ========================================
+   MOBILE
+   < 600px
+======================================== */
+
+@media (max-width: 599px) {
+
+    /* ------------------------------------
+       Wrapper
+    ------------------------------------ */
+
+    .image-flipbook-wrapper {
+        width: 100%;
+
+        gap: 12px;
+
+        padding: 0 8px;
+
+        box-sizing: border-box;
+    }
+
+
+    /* ------------------------------------
+       Viewer
+    ------------------------------------ */
+
+    .image-flipbook {
+        width: 100%;
+
+        overflow: hidden;
+    }
+
+
+    /* ------------------------------------
+       Touch area
+    ------------------------------------ */
+
+    .image-book-center {
+        max-width: 100%;
+
+        touch-action: none;
+    }
+
+
+    /* ------------------------------------
+       Zoom animation
+
+       Pri aktívnom dragu sa transition
+       automaticky vypne cez .is-dragging.
+    ------------------------------------ */
+
+    .image-book-scale {
+        transform-origin:
+            center center;
+    }
+
+
+    /* ------------------------------------
+       Toolbar
+    ------------------------------------ */
+
+    .image-flipbook-toolbar {
+        width: auto;
+
+        max-width:
+            calc(100vw - 24px);
+
+        gap: 2px;
+
+        padding: 5px 6px;
+
+        box-sizing: border-box;
+
+        border-radius: 7px;
+    }
+
+
+    /* ------------------------------------
+       Buttons
+    ------------------------------------ */
+
+    .image-flipbook-toolbar button {
+        width: 34px;
+        height: 34px;
+
+        font-size: 20px;
+
+        border-radius: 5px;
+    }
+
+
+    /* ------------------------------------
+       Zoom %
+    ------------------------------------ */
+
+    .image-flipbook-toolbar .zoom-value {
+        width: auto;
+
+        min-width: 48px;
+
+        padding: 0 3px;
+
+        font-size: 12px;
+    }
+
+
+    /* ------------------------------------
+       Divider
+    ------------------------------------ */
+
+    .toolbar-divider {
+        height: 22px;
+
+        margin: 0 1px;
+    }
+
+
+    /* ------------------------------------
+       Counter
+    ------------------------------------ */
+
+    .image-page-counter {
+        min-width: 50px;
+
+        gap: 3px;
+
+        font-size: 12px;
+    }
+}
+
+
+/* ========================================
+   VERY SMALL MOBILE
+   <= 360px
+======================================== */
+
+@media (max-width: 360px) {
+
+    .image-flipbook-wrapper {
+        padding: 0 4px;
+    }
+
+    .image-flipbook-toolbar {
+        gap: 0;
+
+        padding: 4px;
+    }
+
+    .image-flipbook-toolbar button {
+        width: 31px;
+        height: 32px;
+
+        font-size: 19px;
+    }
+
+    .image-flipbook-toolbar .zoom-value {
+        min-width: 43px;
+
+        padding: 0 2px;
+
+        font-size: 11px;
+    }
+
+    .toolbar-divider {
+        margin: 0;
+    }
+
+    .image-page-counter {
+        min-width: 44px;
+
+        gap: 2px;
+
+        font-size: 11px;
+    }
+}

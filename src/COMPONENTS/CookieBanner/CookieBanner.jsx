@@ -14,10 +14,7 @@ export default function CookieBanner() {
         <p>
           Pre lepší online zážitok používame súbory cookies. Nevyhnutné cookies
           sú potrebné na fungovanie stránky. Analytické cookies používame iba po
-          udelení vášho súhlasu.
-        </p>
-
-        <p>
+          udelení vášho súhlasu.{" "}
           <HashLink
             to="/cookies#cookies"
             smooth
@@ -28,7 +25,7 @@ export default function CookieBanner() {
               })
             }
           >
-            Vlastné nastavenie <span>cookies</span>
+            Vlastné nastavenie <span>cookies</span>.
           </HashLink>
         </p>
       </div>

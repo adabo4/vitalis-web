@@ -59,3 +59,16 @@
 .banner-hidden {
     display: none;
 }
+
+@media screen and (max-width: 1024px) {
+
+    .cookie-banner {
+        flex-direction: column;
+    }
+
+    .cookie-banner-text {
+        margin-bottom: .5rem;
+        padding: 0.5rem;
+    }
+
+}
