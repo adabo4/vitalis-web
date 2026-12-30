@@ -10,6 +10,7 @@ console.log("CHAT MODULE LOADED:", new Date().toISOString());
 
 const MAX_MESSAGE_LENGTH = 500;
 const MAX_MESSAGES = 10;
+const OPENAI_MODEL = "gpt-6-luna";
 
 const tools = [
     {
@@ -219,7 +220,7 @@ Nevymýšľaj názvy lekární, adresy ani otváracie hodiny.
 
             console.time("OPENAI_1");
             let response = await openai.responses.create({
-                model: "gpt-5-mini",
+                model: OPENAI_MODEL,
 
                 instructions,
 
@@ -293,7 +294,7 @@ Nevymýšľaj názvy lekární, adresy ani otváracie hodiny.
                 console.time("OPENAI_2");
 
                 response = await openai.responses.create({
-                    model: "gpt-5-mini",
+                    model: OPENAI_MODEL,
 
                     instructions,
 

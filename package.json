@@ -40,6 +40,7 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^6.0.2",
     "rollup-plugin-visualizer": "^7.1.1",
+    "vercel": "^69.11.1",
     "vite": "^8.0.14"
   }
 }
